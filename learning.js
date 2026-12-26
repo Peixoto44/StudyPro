@@ -270,9 +270,9 @@ let aiStatusCache = null;
 async function initLocalAI() {
   const status = $('aiStatus'), model = $('aiModel'), submit = $('aiSubmit');
   if (!status || !model || !submit) return;
-  if (location.protocol === 'file:') {
+  if (location.protocol === 'file:' || location.hostname.endsWith('github.io')) {
     status.textContent = 'Servidor necessário'; submit.disabled = true;
-    status.title = 'Abre a aplicação através do servidor StudyPro.';
+    status.title = 'O tutor com IA necessita do servidor local StudyPro.';
     return;
   }
   try {

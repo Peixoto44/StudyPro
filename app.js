@@ -299,6 +299,14 @@ $('backupFile').onchange = async e => {
   e.target.value = '';
 };
 $('yearSelect').innerHTML = Array.from({length:12},(_,i) => '<option value="' + (i+1) + '">' + (i+1) + '.º</option>').join('');
+const publicParams = new URLSearchParams(location.search);
+const requestedYear = Number(publicParams.get('ano'));
+if (Number.isInteger(requestedYear) && requestedYear >= 1 && requestedYear <= 12) {
+  state.year = requestedYear; state.track = 'Todas'; persist();
+  const requestedSubject = publicParams.get('disciplina');
+  if (requestedSubject && subjects().includes(requestedSubject)) subjectFilter = requestedSubject;
+  history.replaceState(null,'',location.pathname + location.hash);
+}
 if (location.hash) page = navItems.some(n => n[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'inicio';
 window.addEventListener('hashchange', () => go(location.hash.slice(1)));
 render();

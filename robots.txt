@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://peixoto44.github.io/StudyPro/sitemap.xml

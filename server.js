@@ -5,7 +5,8 @@ const path = require('node:path');
 const port = Number(process.env.PORT || 8765);
 const ollama = 'http://127.0.0.1:11434';
 const files = new Set(['StudyPro.html','StudyPro-preview.html','sobre.html','styles.css','catalog.js','catalog-extra.js','learning.js','premium.js','national.js','app.js']);
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
+for (const name of ['index.html','sitemap.xml','robots.txt',...Array.from({length:12},(_,i) => 'ano-' + (i+1) + '.html')]) files.add(name);
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'};
 function json(res, status, value) {
   res.writeHead(status, {'Content-Type':'application/json; charset=utf-8'});
   res.end(JSON.stringify(value));
