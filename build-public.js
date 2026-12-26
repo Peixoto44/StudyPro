@@ -11,7 +11,7 @@ const yearLinks = '<section class="section"><h2>Explorar por ano</h2><div class=
   data.map(y => '<a class="national-subject" href="ano-' + y.year + '.html"><b>' + y.year + '.º ano</b><span>Ver temas →</span></a>').join('') + '</div></section>';
 let index = fs.readFileSync('sobre.html','utf8')
   .replace('<title>StudyPro · Espaço de estudo em Portugal</title>',
-    '<link rel="canonical" href="' + base + '"><link rel="sitemap" type="application/xml" href="sitemap.xml">' +
+    '<meta name="google-site-verification" content="riYyeRh5dz6O7owWkTCYrwrUKBO8IHdqSGH6oYZWyy0"><link rel="canonical" href="' + base + '"><link rel="sitemap" type="application/xml" href="sitemap.xml">' +
     '<meta property="og:url" content="' + base + '"><title>StudyPro · Estudo do 1.º ao 12.º ano em Portugal</title>')
   .replace('</main>',yearLinks + '</main>');
 fs.writeFileSync('index.html',index);
