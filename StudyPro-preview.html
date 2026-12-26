@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172439">
+  <title>StudyPro · Espaço de estudo</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg:#f4f6fb; --surface:#fff; --ink:#19263c; --muted:#66748a; --line:#e1e6ef;
+  --blue:#385be5; --soft:#e9edff; --mint:#087b68; --mint-soft:#dff5ee;
+  --side:#172439; --shadow:0 12px 30px #182b5010; --gold:#a96b10;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body.dark{color-scheme:dark;--bg:#111a2a;--surface:#1b273b;--ink:#f0f3fa;--muted:#a9b5c9;--line:#33425b;--blue:#9caeff;--soft:#2c3865;--mint:#78dac3;--mint-soft:#203e3b;--shadow:0 12px 30px #0002;--gold:#ffd08a}
+button,input,select,textarea{font:inherit}
+button,a,select{cursor:pointer}
+button{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7693ff;outline-offset:3px}
+a{color:inherit;text-decoration:none}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--side);color:#eaf0ff;padding:27px 17px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;font-size:23px;font-weight:800;letter-spacing:-1px;margin:0 7px 46px}
+.brand-mark{background:linear-gradient(145deg,#8ca4ff,#4968ed);color:white;display:grid;place-items:center;width:39px;height:39px;border-radius:13px;font-size:25px;box-shadow:0 6px 15px #0003}
+.brand small{display:block;color:#a6b6d2;font-size:9px;letter-spacing:1.55px;font-weight:700}
+.side-label{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#a2b1cb;padding:0 11px;margin-bottom:10px}
+#navigation{display:grid;gap:5px}
+.nav-item{border:0;background:transparent;color:#becae0;text-align:left;border-radius:11px;padding:12px 13px;display:flex;gap:12px;align-items:center;font-weight:650}
+.nav-item:hover,.nav-item.active{color:white;background:#304361}
+.nav-item.active{box-shadow:inset 3px 0 #91a6ff}
+.nav-icon{width:21px;height:21px;display:grid;place-items:center;flex:none}
+.nav-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.side-bottom{margin-top:auto;border:1px solid #384b68;background:#20314a;border-radius:15px;padding:15px}
+.side-bottom .side-label{padding:0;margin:0 0 7px}
+.side-bottom p{font-size:11px;color:#aebdd4;margin:8px 0 0}
+.side-bottom select{width:100%;border:1px solid #50617d;border-radius:9px;background:#283b58;color:white;padding:8px}
+main{min-width:0}
+.topbar{height:70px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;gap:10px}
+.breadcrumb{color:var(--muted);font-size:13px}.breadcrumb span{padding:0 6px;color:#a0abc0}.breadcrumb b{color:var(--ink)}
+.top-actions{display:flex;gap:8px;align-items:center}
+.year-select,.square{background:var(--surface);border:1px solid var(--line);border-radius:11px;min-height:38px;display:flex;align-items:center}
+.year-select{padding:0 9px;gap:4px;font-size:12px;color:var(--muted)}
+.year-select select{border:0;background:transparent;color:var(--ink);font-weight:750;padding:4px}
+.square{width:39px;justify-content:center;font-size:18px}
+.workspace{max-width:1330px;margin:auto;padding:30px 36px 70px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-1.6px;margin-bottom:8px}
+h2{font-size:21px;letter-spacing:-.6px;margin-bottom:4px}h3{font-size:16px;letter-spacing:-.2px;margin-bottom:5px}
+.muted{color:var(--muted)}.small{font-size:12px}.page-head{margin-bottom:22px}.page-head p{margin:0;color:var(--muted)}
+.hero{position:relative;overflow:hidden;border-radius:24px;min-height:232px;background:linear-gradient(112deg,#2447b6 0%,#3e5ee3 54%,#7662dd 100%);color:white;display:flex;align-items:center;padding:30px 34px;box-shadow:0 16px 35px #344dbb26}
+.hero-copy{position:relative;z-index:1;max-width:62%}.hero .eyebrow{color:#d8e2ff}.hero h1{font-size:clamp(30px,3.8vw,51px);letter-spacing:-2px;margin:8px 0 10px}.hero p{color:#e0e7ff;max-width:480px;margin-bottom:20px}
+.hero-art{position:absolute;width:37%;height:100%;right:0;top:0;pointer-events:none}
+.art-orbit{position:absolute;border:1px solid #ffffff36;border-radius:50%;width:235px;height:235px;right:13%;top:-2%}
+.art-orbit.two{width:175px;height:175px;right:22%;top:12%;border-color:#ffffff55}
+.art-book{position:absolute;width:130px;height:36px;border-radius:8px 14px 14px 8px;right:24%;top:49%;background:#a7b9ff;transform:rotate(-15deg);box-shadow:0 8px 0 #263f9c,0 13px 15px #172a754a}
+.art-book:after{content:"";position:absolute;left:8px;right:7px;top:8px;height:17px;border-radius:3px 8px 8px 3px;background:repeating-linear-gradient(#f4f6ff 0 3px,#cbd6ff 3px 5px)}
+.art-book.second{top:34%;right:25%;background:#80e1cd;transform:rotate(8deg);box-shadow:0 8px 0 #197f78,0 13px 15px #172a754a}
+.art-star{position:absolute;right:13%;top:20%;font-size:27px;color:#b8ffe5}
+.primary,.secondary,.ghost{border-radius:11px;font-weight:750;padding:10px 15px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:var(--blue);color:white}.hero .primary{background:white;color:#2846ba}
+body.dark .primary:not(.hero .primary){color:#152044}
+.secondary{background:var(--soft);color:var(--blue)}.ghost{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.link-btn{border:0;background:transparent;color:var(--blue);font-weight:750;padding:5px}
+.section{margin-top:27px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.section-title p{margin:0;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
+.card,.stat,.subject-card,.lesson-card,.premium-card{border:1px solid var(--line);background:var(--surface);border-radius:17px;box-shadow:var(--shadow)}
+.stat{padding:17px 19px;display:flex;gap:13px;align-items:center}.stat-symbol,.subject-symbol{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--blue);font-size:19px;font-weight:800}
+.stat strong{font-size:23px;line-height:1.1;display:block;letter-spacing:-.8px}.stat span:not(.stat-symbol){color:var(--muted);font-size:12px}
+.subject-grid,.lesson-grid,.premium-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.subject-card{padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.subject-top{display:flex;justify-content:space-between;align-items:start;gap:8px}.subject-symbol{width:42px;height:42px;background:var(--tint,var(--soft));color:var(--tone,var(--blue))}
+.tag{display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;background:var(--soft);color:var(--blue);font-size:11px;font-weight:750;white-space:nowrap}
+.tag.mint{background:var(--mint-soft);color:var(--mint)}.tag.gold{background:#fff0d6;color:#82520c}
+.subject-card h3,.lesson-card h3{margin:0;font-size:17px}.subject-card p,.lesson-card p,.premium-card p{color:var(--muted);font-size:13px;margin:0}
+.progress{height:7px;background:var(--line);border-radius:12px;overflow:hidden}.progress i{height:100%;display:block;background:var(--blue);border-radius:12px}
+.subject-card .link-btn{align-self:flex-start;margin-top:auto;padding:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 19px}
+input,select,textarea{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px}
+.toolbar input{flex:1;min-width:180px}.toolbar select{max-width:100%}
+.lesson-card,.premium-card{padding:19px;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.lesson-card .link-btn,.premium-card .link-btn{margin-top:auto;padding-left:0}
+.card{padding:20px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+.split{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}
+.list-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 0}.list-row:last-child{border:0}
+.list-row input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue)}
+.list-row .grow{flex:1;min-width:0}.strike{text-decoration:line-through;color:var(--muted)}
+.premium-banner{background:linear-gradient(110deg,#223149,#3b326b);border-radius:20px;color:white;padding:25px;margin-bottom:20px}
+.premium-banner p{color:#e1e4f6;margin:0}.premium-banner .eyebrow{color:#dacbff}
+.notice{padding:12px 15px;background:var(--soft);border-radius:12px;color:var(--ink);font-size:13px;margin:15px 0}
+dialog{width:min(580px,calc(100% - 24px));max-height:88vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:21px;padding:23px;box-shadow:0 25px 80px #101a3540}
+dialog::backdrop{background:#15213b88}.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}
+.dialog-head button{flex:none}.dialog-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.lesson-text{font-size:16px;line-height:1.7}.question{border-left:3px solid var(--blue);padding:12px 15px;background:var(--soft);border-radius:4px 12px 12px 4px;margin-top:16px}
+.field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:12px;font-weight:750}
+.toast{position:fixed;right:20px;bottom:20px;background:#19263c;color:white;border-radius:12px;padding:11px 16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}.toast.show{opacity:1}
+.mobile-nav{display:none}
+@media(max-width:1050px){.subject-grid,.lesson-grid,.premium-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{padding:25px 24px 65px}.topbar{padding:0 24px}.layout{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:60px;padding:0 14px}.workspace{padding:18px 14px 95px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:4;justify-content:space-around;background:var(--surface);border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom))}.mobile-nav .nav-item{display:grid;justify-items:center;gap:2px;padding:5px 7px;font-size:10px;color:var(--muted)}.mobile-nav .nav-item.active{background:var(--soft);color:var(--blue);box-shadow:none}.hero{padding:24px;min-height:220px}.hero-copy{max-width:75%}.hero-art{width:31%;opacity:.65}.art-book{right:4%;width:85px;height:27px}.art-book:after{top:6px;height:12px}.art-book.second{right:5%}.art-orbit{right:-70px}.art-orbit.two{right:-35px}.stats{gap:8px}.stat{padding:12px;display:block}.stat-symbol{width:30px;height:30px;margin-bottom:6px}.stat strong{font-size:20px}.split{grid-template-columns:1fr}}
+@media(max-width:480px){.subject-grid,.lesson-grid,.premium-grid{grid-template-columns:1fr}.hero-copy{max-width:83%}.hero-art{opacity:.35}.breadcrumb{font-size:11px}.year-select span{display:none}.stat span:not(.stat-symbol){font-size:10px}}
+.studio-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:23px;border-radius:19px;background:linear-gradient(115deg,var(--mint-soft),var(--soft));border:1px solid var(--line)}
+.studio-banner .eyebrow{color:var(--mint)}.studio-banner h2{margin:4px 0}.studio-banner p{margin:0;color:var(--muted);font-size:13px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px}.hero-secondary{border:1px solid #ffffff80;border-radius:11px;background:#ffffff16;color:white;font-weight:700;padding:10px 15px}
+.preview-card{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.preview-card p{margin:5px 0}
+.field textarea{width:100%;resize:vertical;min-height:70px}.field input,.field select{min-width:0;width:100%}
+.list-row .grow{flex:1}.list-row input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px}
+.ai-panel{margin-bottom:16px}.ai-message{border-radius:13px;padding:12px 15px;margin-top:12px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-message.assistant{background:var(--bg);border:1px solid var(--line)}.ai-message b{font-size:12px;color:var(--blue);display:block;margin-bottom:4px}
+.question details{margin-top:8px}.question summary{cursor:pointer;font-weight:700}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.studio-banner{align-items:flex-start;flex-direction:column}.ai-panel .toolbar select{width:100%}}
+.premium-hero{background:linear-gradient(115deg,#182c48,#393171 65%,#7758b7);padding:30px}
+.premium-hero h1{margin-top:7px}.premium-hero p{max-width:650px}
+.pricing-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(245px,.75fr);gap:18px;margin-top:24px;align-items:start}
+.pricing-layout .premium-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px}
+.price-card{border:1px solid #b69a63;background:var(--surface)}.price-card h2{margin:11px 0}
+.period-switch{display:flex;padding:4px;gap:4px;border-radius:11px;background:var(--bg)}
+.period-switch button{flex:1;background:transparent;border:0;border-radius:8px;padding:8px;font-size:12px;font-weight:700;color:var(--muted)}
+.period-switch button.selected{background:var(--surface);color:var(--blue);box-shadow:var(--shadow)}
+.price-value{font-size:35px;font-weight:850;letter-spacing:-1.7px;margin:17px 0 0}.price-value span{font-size:14px;color:var(--muted);letter-spacing:0;font-weight:600}
+.price-card .primary{width:100%;margin-top:8px}.price-card p:last-child{margin:12px 0 0}
+.answer-options{display:grid;gap:8px}.answer-options label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:11px;cursor:pointer}
+.answer-options label:has(input:checked){border-color:var(--blue);background:var(--soft)}.answer-options input{accent-color:var(--blue)}
+.timer{font-variant-numeric:tabular-nums;color:var(--blue)}
+@media(max-width:900px){.pricing-layout{grid-template-columns:1fr}.price-card{max-width:100%}}
+@media(max-width:480px){.pricing-layout .premium-grid{grid-template-columns:1fr}}
+.national-banner{background:linear-gradient(115deg,#18364b,#116d67 60%,#337e80);color:#fff;border-radius:22px;padding:28px 32px}
+.national-banner .eyebrow{color:#b4f1dc}.national-banner h1{margin-top:7px}.national-banner p{color:#d6eee9}
+.national-banner .primary{background:white;color:#175d59}
+.national-subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.national-subject{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:13px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
+.national-subject small{display:block;color:var(--muted);font-size:11px}.national-subject>span:last-child{color:var(--blue);font-size:12px;white-space:nowrap}
+.official-links{display:grid;gap:8px}.official-links a{color:var(--blue);font-weight:650;font-size:13px}.official-links a:hover{text-decoration:underline}
+@media(max-width:950px){.national-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.national-subjects{grid-template-columns:1fr}.national-banner{padding:21px}}
+
+</style>
+  
+  
+  
+  
+  
+  
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio"><span class="brand-mark">S</span><span>StudyPro<small>ESPAÇO DE ESTUDO</small></span></a>
+      <div class="side-label">Navegação</div>
+      <nav id="navigation" aria-label="Navegação principal"></nav>
+      <div class="side-bottom"><div class="side-label">O teu percurso</div><div id="sideYear"></div><p>O progresso é guardado neste dispositivo.</p></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb">StudyPro <span> / </span> <b id="pageName">Início</b></div>
+        <div class="top-actions">
+          <label class="year-select"><span>Ano</span><select id="yearSelect" aria-label="Ano de escolaridade"></select></label>
+          <button class="square" id="trackButton" aria-label="Escolher percurso" title="Escolher percurso">▤</button>
+          <button class="square" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
+          <button class="square" id="backupButton" aria-label="Cópia de segurança" title="Cópia de segurança">⇩</button>
+        </div>
+      </header>
+      <div class="workspace" id="workspace"></div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel"></nav>
+  <dialog id="dialog"><div id="dialogContent"></div></dialog>
+  <input id="backupFile" type="file" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status"></div>
+<script>
+// Conteúdos introdutórios originais. A organização segue os ciclos portugueses.
+const subjectDefinitions = {
+  pt: ['Português','Línguas'], mat: ['Matemática','Ciências'], meio: ['Estudo do Meio','Ciências'],
+  cn: ['Ciências Naturais','Ciências'], fis: ['Físico-Química','Ciências'], hg: ['História e Geografia de Portugal','Sociedade'],
+  hist: ['História','Sociedade'], geo: ['Geografia','Sociedade'], ing: ['Inglês','Línguas'],
+  fra: ['Francês','Línguas'], esp: ['Espanhol','Línguas'], ale: ['Alemão','Línguas'],
+  ev: ['Educação Visual','Artes'], em: ['Educação Musical','Artes'], ef: ['Educação Física','Desporto'],
+  et: ['Educação Tecnológica','Tecnologia'], tic: ['TIC','Tecnologia'], cid: ['Cidadania e Desenvolvimento','Sociedade'],
+  fil: ['Filosofia','Sociedade'], fqa: ['Física e Química A','Ciências'], bg: ['Biologia e Geologia','Ciências'],
+  ma: ['Matemática A','Ciências'], matb: ['Matemática B','Ciências'], mats: ['Matemática Aplicada às Ciências Sociais','Ciências'],
+  econ: ['Economia A','Sociedade'], geoa: ['Geografia A','Sociedade'], ha: ['História A','Sociedade'],
+  hd: ['História da Cultura e das Artes','Artes'], dg: ['Desenho A','Artes'], geom: ['Geometria Descritiva A','Artes'],
+  bio: ['Biologia','Ciências'], fis12: ['Física','Ciências'], qui12: ['Química','Ciências'], psi: ['Psicologia B','Sociedade'],
+  soci: ['Sociologia','Sociedade'], liter: ['Literaturas de Língua Portuguesa','Línguas'],
+  aplic: ['Aplicações Informáticas B','Tecnologia'], multim: ['Oficina Multimédia B','Artes'],
+  materiais: ['Materiais e Tecnologias','Tecnologia'], direito: ['Introdução ao Direito','Sociedade'],
+  rel: ['Educação Moral e Religiosa','Sociedade'], proj: ['Trabalho de projeto','Tecnologia']
+};
+
+// Cada linha contém título, explicação, pergunta e resposta.
+const lessonBank = {
+  pt: [
+    'Vogais e consoantes|As letras representam sons da fala. Em casa, a primeira letra é c e a última é a.|Que vogal inicia a palavra ilha?|i',
+    'Sílaba|Uma palavra pode dividir-se em sílabas. Janela divide-se em ja-ne-la.|Quantas sílabas tem janela?|Três',
+    'Nome e adjetivo|O nome identifica seres, objetos ou ideias. O adjetivo pode indicar uma característica, como em flor bonita.|Qual é o adjetivo em gato preto?|Preto',
+    'Frase e pontuação|Uma frase escrita começa geralmente por maiúscula e termina com um sinal de pontuação. Uma pergunta termina com ponto de interrogação.|Que sinal termina uma pergunta?|Ponto de interrogação',
+    'Verbos|O verbo pode exprimir uma ação ou um estado. Em nós lemos, o verbo está na primeira pessoa do plural.|Qual é o infinitivo de lemos?|Ler',
+    'Classes de palavras|Nomes, verbos e adjetivos têm funções diferentes. Em a menina corre, menina é nome e corre é verbo.|Qual é a classe de rapidamente?|Advérbio',
+    'Sujeito e predicado|O sujeito é o constituinte sobre o qual se declara algo. Em A Ana estuda, A Ana é o sujeito e estuda é o predicado.|Qual é o sujeito de Os alunos chegaram?|Os alunos',
+    'Complementos|O complemento direto pode ser substituído por o, a, os ou as em muitos contextos. Li o livro torna-se Li-o.|Em Comprei a revista, qual é o complemento direto?|A revista',
+    'Texto argumentativo|Uma tese apresenta uma posição. Os argumentos justificam-na e os exemplos ajudam a sustentá-la.|Qual é a função de um argumento?|Justificar uma posição',
+    'Recursos expressivos|A metáfora associa duas realidades sem uma comparação explícita. A comparação usa frequentemente como.|Em forte como um leão há metáfora ou comparação?|Comparação',
+    'Coesão textual|Pronomes e conectores ligam ideias. Contudo introduz uma oposição e portanto pode introduzir uma conclusão.|Que relação exprime contudo?|Oposição',
+    'Leitura crítica|Ao interpretar um texto, identifica a tese, os argumentos e a intenção do autor. Uma inferência deve apoiar-se em pistas do texto.|O que sustenta uma inferência?|Pistas do texto e conhecimento relevante'
+  ],
+  mat: [
+    'Contar até 20|Contar é associar um número a cada elemento. O número final indica quantos elementos existem.|Quanto é 7 + 4?|11',
+    'Adição e subtração|A adição junta quantidades. A subtração pode indicar retirar ou encontrar a diferença.|Quanto é 15 − 6?|9',
+    'Multiplicação|Multiplicar permite representar grupos iguais. Três grupos de quatro têm doze elementos.|Quanto é 3 × 4?|12',
+    'Divisão|Dividir pode significar repartir igualmente. Se 12 objetos forem repartidos por 3 pessoas, cada uma recebe 4.|Quanto é 20 ÷ 5?|4',
+    'Frações|Uma fração representa partes iguais de um todo. Em 3/4, o denominador indica quatro partes e o numerador indica três.|Qual é a metade de 10?|5',
+    'Decimais|Nos números decimais, a vírgula separa a parte inteira da parte decimal. 0,5 representa cinco décimas.|Quanto é 0,5 + 0,2?|0,7',
+    'Números inteiros|Os inteiros incluem números negativos, zero e positivos. Na reta numérica, os números aumentam para a direita.|Quanto é −3 + 7?|4',
+    'Proporcionalidade direta|Duas grandezas são diretamente proporcionais quando o quociente entre valores correspondentes é constante.|Se 2 cadernos custam 6 €, quanto custam 4?|12 €',
+    'Equações do primeiro grau|Uma equação mantém a igualdade quando fazemos a mesma operação nos dois membros. Em 2x + 3 = 9, subtrai 3 e divide por 2.|Resolve 2x + 3 = 9.|x = 3',
+    'Teorema de Pitágoras|Num triângulo retângulo, o quadrado da hipotenusa é a soma dos quadrados dos catetos.|Se os catetos medem 3 e 4, quanto mede a hipotenusa?|5',
+    'Equação quadrática|Uma equação ax² + bx + c = 0, com a diferente de zero, pode resolver-se por fatorização ou pela fórmula resolvente.|Quais são as soluções de x² − 9 = 0?|x = −3 ou x = 3',
+    'Função afim|Uma função f(x) = ax + b tem declive a e ordenada na origem b. O declive indica a variação de f por unidade de x.|Em f(x) = 2x + 1, quanto vale f(3)?|7'
+  ],
+  meio: [
+    'Os cinco sentidos|A visão, audição, olfato, paladar e tato ajudam a conhecer o ambiente.|Qual é o sentido associado aos ouvidos?|Audição',
+    'Seres vivos|Os seres vivos precisam de condições para viver, crescer e reproduzir-se. As plantas precisam de água e luz para crescerem.|O que precisa uma planta para fazer fotossíntese?|Luz, água e dióxido de carbono',
+    'Ciclo da água|A água evapora, condensa e regressa à superfície por precipitação.|Como se chama a passagem de vapor a líquido?|Condensação',
+    'Orientação no espaço|Os pontos cardeais são norte, sul, este e oeste. Uma bússola ajuda a identificar o norte.|Qual é o ponto cardeal oposto a este?|Oeste',
+    'Materiais|Os materiais podem distinguir-se por propriedades como dureza, transparência e absorção.|O vidro transparente deixa passar luz?|Sim'
+  ],
+  cn: [
+    'Rochas e minerais|As rochas são agregados naturais de minerais. As rochas magmáticas formam-se pelo arrefecimento do magma ou da lava.|Como se forma uma rocha magmática?|Pelo arrefecimento e solidificação do magma ou lava',
+    'Célula|A célula é a unidade básica dos seres vivos. As células vegetais apresentam parede celular e muitas possuem cloroplastos.|Que organelo realiza a fotossíntese?|Cloroplasto',
+    'Sistema digestivo|A digestão transforma alimentos em moléculas que podem ser absorvidas. A maior parte da absorção de nutrientes ocorre no intestino delgado.|Onde se absorve a maior parte dos nutrientes?|Intestino delgado',
+    'Ecossistemas|Uma população reúne indivíduos da mesma espécie numa área. Uma comunidade inclui populações de espécies diferentes.|Uma floresta com várias espécies é uma população?|Não, inclui uma comunidade',
+    'Genética','Evolução das espécies'
+  ],
+  fis: [
+    'Estados físicos|A matéria pode apresentar-se nos estados sólido, líquido e gasoso. Na fusão, um sólido passa a líquido.|Como se chama a passagem de líquido a gás?|Vaporização',
+    'Densidade|A densidade é a massa por unidade de volume. Calcula-se por d = m/V.|Uma massa de 100 g ocupa 50 cm³. Qual é a densidade?|2 g/cm³',
+    'Energia','Reações químicas','Movimento'
+  ],
+  hg: ['Portugal no mapa|Portugal continental situa-se no sudoeste da Europa, na Península Ibérica. Os arquipélagos dos Açores e da Madeira ficam no Atlântico.|Que país faz fronteira terrestre com Portugal?|Espanha','Fontes históricas|Uma fonte histórica é um vestígio do passado. Uma carta antiga pode ajudar a conhecer a vida de outra época.|Uma moeda antiga pode ser fonte histórica?|Sim','Formação de Portugal','Expansão marítima'],
+  hist: ['Civilizações antigas|As primeiras civilizações desenvolveram formas de organização social e política complexas. A escrita permitiu registar informações.|Para que servia a escrita nas primeiras cidades?|Para registar informações','Sociedade medieval|A sociedade medieval europeia organizava-se em grupos com funções e privilégios diferentes.|Que grupo se dedicava sobretudo às atividades religiosas?|Clero','Revolução Industrial','Liberalismo'],
+  geo: ['Escala de um mapa|A escala relaciona uma distância no mapa com a distância real. Na escala 1:100 000, 1 cm representa 1 km.|Na escala 1:100 000, quanto representam 2 cm?|2 km','Distribuição da população|A densidade populacional relaciona o número de habitantes com a área de um território.|Como se calcula a densidade populacional?|Habitantes divididos pela área','Clima e relevo','Globalização'],
+  ing: ['Greetings|Hello and good morning are greetings. Good evening is used in the evening.|How do you say bom dia in English?|Good morning','Present simple|Use the present simple for habits. With he, she or it, most verbs take s.|Complete She ___ every day (read).|reads','Past simple|The past simple describes completed past actions. Regular verbs usually add ed.|What is the past of play?|played','Present perfect','Conditionals'],
+  fra: ['Bonjour|Bonjour significa bom dia ou olá durante o dia. Merci significa obrigado.|Como se diz obrigado em francês?|Merci','Être|O verbo être significa ser ou estar. Je suis significa eu sou ou estou.|Como se diz eu sou em francês?|Je suis','Passé composé'],
+  esp: ['Saludos|Buenos días significa bom dia. Gracias significa obrigado.|Como se diz obrigado em espanhol?|Gracias','Ser e estar|Em espanhol, ser descreve frequentemente identidade e estar pode indicar localização.|Completa Yo ___ estudiante.|soy','Pretérito perfecto'],
+  ale: ['Begrüßung|Guten Morgen significa bom dia. Danke significa obrigado.|Como se diz obrigado em alemão?|Danke','Sein|O verbo sein significa ser ou estar. A primeira pessoa é ich bin.|Como se diz eu sou em alemão?|Ich bin'],
+  ev: ['Cor e contraste|O contraste entre cores claras e escuras pode destacar formas. As cores complementares ocupam posições opostas num círculo cromático tradicional.|Qual é a complementar do azul nesse círculo?|Laranja','Perspetiva|Na perspetiva linear, linhas paralelas podem convergir visualmente num ponto de fuga.|Como se chama esse ponto?|Ponto de fuga','Composição'],
+  em: ['Pulsação|A pulsação é uma sucessão regular de batimentos. O ritmo organiza sons e silêncios no tempo.|O que é uma pulsação?|Um batimento regular','Altura e intensidade|A altura distingue sons graves e agudos. A intensidade relaciona-se com sons mais fortes ou mais fracos.|Um som agudo é forte por definição?|Não','Compasso'],
+  ef: ['Aquecimento|O aquecimento prepara o corpo para o esforço através de movimentos progressivos.|Qual é a função do aquecimento?|Preparar o corpo para o esforço','Coordenação|A coordenação permite organizar movimentos de forma eficaz.|Que capacidade combina movimentos de diferentes partes do corpo?|Coordenação','Resistência'],
+  et: ['Materiais e propriedades|A escolha de um material depende da função do objeto. A madeira pode ser rígida e o tecido flexível.|Que propriedade permite dobrar facilmente um material?|Flexibilidade','Projeto tecnológico|Um projeto começa pela identificação de uma necessidade e passa pelo desenho e construção de uma solução.|Qual é o primeiro passo de um projeto?|Identificar a necessidade'],
+  tic: ['Ficheiros e pastas|Uma pasta organiza ficheiros. A extensão de um ficheiro ajuda a identificar o seu formato.|Que extensão é habitual num documento de texto simples?|.txt','Folha de cálculo|Uma folha de cálculo organiza dados em células. Uma fórmula pode somar valores de várias células.|Que função costuma somar um intervalo?|SOMA','Dados e gráficos'],
+  cid: ['Participação|Participar numa comunidade inclui ouvir opiniões, colaborar e contribuir para decisões comuns.|Que atitude ajuda numa decisão coletiva?|Ouvir e respeitar diferentes opiniões','Sustentabilidade|O desenvolvimento sustentável procura satisfazer necessidades atuais preservando recursos para o futuro.|Que recurso pode ser poupado ao reduzir desperdícios?|Água, energia ou materiais'],
+  fil: ['Argumentação|Um argumento reúne premissas que apoiam uma conclusão. A validade depende da relação lógica entre elas.|O que são premissas?|Proposições que apoiam uma conclusão','Problema filosófico|Uma questão filosófica pede reflexão e justificação conceptual, como perguntar o que é o conhecimento.|Uma opinião sem justificação constitui um argumento completo?|Não','Ética'],
+  ma: ['Funções reais|Uma função associa a cada elemento do domínio um único valor. O domínio contém os valores admissíveis da variável.|Qual é o domínio de f(x) = 1/x nos reais?|Todos os reais exceto zero','Trigonometria|No círculo trigonométrico, o cosseno corresponde à coordenada horizontal e o seno à vertical.|Quanto vale sen(0)?|0','Derivadas|A derivada mede a taxa de variação instantânea de uma função. A derivada de x² é 2x.|Qual é a derivada de x²?|2x','Limites e continuidade'],
+  matb: ['Geometria analítica|No plano cartesiano, um ponto é representado por duas coordenadas. A origem tem coordenadas (0,0).|Quais são as coordenadas da origem?|(0,0)','Estatística|A média aritmética é a soma dos valores dividida pelo número de valores.|Qual é a média de 2, 4 e 6?|4','Funções'],
+  mats: ['Estatística descritiva|A mediana é o valor central dos dados ordenados quando o número de observações é ímpar.|Qual é a mediana de 1, 3 e 8?|3','Probabilidade|Num espaço com resultados equiprováveis, a probabilidade é o número de casos favoráveis dividido pelo número de casos possíveis.|Qual é a probabilidade de sair 1 num dado equilibrado de seis faces?|1/6','Modelos financeiros'],
+  fqa: ['Quantidade de matéria|A mole é uma unidade de quantidade de matéria. Uma mole contém aproximadamente 6,022 × 10²³ entidades elementares.|Qual é a unidade SI de quantidade de matéria?|Mole','Movimento|A velocidade média é a variação da posição dividida pelo intervalo de tempo, considerando a direção.|Qual é a unidade SI de velocidade?|Metro por segundo','Energia e potência','Equilíbrio químico'],
+  bg: ['Membrana celular|A membrana plasmática delimita a célula e regula trocas com o meio. A difusão permite movimento de partículas segundo o gradiente de concentração.|O que regula a membrana plasmática?|As trocas entre a célula e o meio','Tectónica de placas|A litosfera está dividida em placas que se deslocam. Nos limites divergentes, as placas afastam-se.|O que acontece num limite divergente?|As placas afastam-se','Respiração celular','História da Terra'],
+  econ: ['Necessidades e recursos|A economia estuda escolhas perante recursos limitados. O custo de oportunidade é o valor da melhor alternativa sacrificada.|O que representa o custo de oportunidade?|O valor da melhor alternativa sacrificada','Oferta e procura|A procura relaciona preço e quantidade procurada. A oferta relaciona preço e quantidade oferecida.|O que representa o equilíbrio de mercado?|Igualdade entre quantidade oferecida e procurada','Contas nacionais'],
+  geoa: ['Distribuição territorial|A distribuição da população depende de fatores naturais, económicos e sociais. A densidade permite comparar territórios de áreas diferentes.|Que indicador relaciona população e área?|Densidade populacional','Atividades económicas','Ordenamento do território'],
+  ha: ['Democracia ateniense|Na Atenas clássica, alguns cidadãos participavam diretamente nas decisões políticas. A cidadania excluía mulheres, escravos e estrangeiros residentes.|A cidadania ateniense abrangia toda a população?|Não','Renascimento','Revoluções liberais'],
+  hd: ['Arte clássica|A arte da Grécia antiga valorizou frequentemente proporção e representação do corpo humano.|Que princípio formal é associado à arte clássica?|Proporção','Renascimento artístico','Arte contemporânea'],
+  dg: ['Contorno','Perspetiva linear|A perspetiva linear representa profundidade através de linhas que convergem em pontos de fuga.|O que representa um ponto de fuga?|A convergência visual de linhas paralelas'],
+  geom: ['Projeção ortogonal|Uma projeção ortogonal representa pontos por linhas projetantes perpendiculares ao plano de projeção.|Como são as projetantes em relação ao plano?|Perpendiculares','Sistema diédrico'],
+  bio: ['Expressão genética|A informação do ADN pode ser transcrita em ARN. Na tradução, ribossomas usam o ARN mensageiro para produzir proteínas.|Que processo produz ARN a partir de ADN?|Transcrição','Biotecnologia'],
+  fis12: ['Campo elétrico|O campo elétrico descreve a força elétrica por unidade de carga de prova positiva.|Qual é a relação entre força e campo elétrico?|F = qE','Ondas'],
+  qui12: ['Equilíbrio químico|Num equilíbrio dinâmico, as velocidades das reações direta e inversa são iguais.|As reações param no equilíbrio?|Não','Ácidos e bases'],
+  psi: ['Memória|A memória envolve processos de codificação, armazenamento e recuperação.|Quais são os três processos gerais da memória?|Codificação, armazenamento e recuperação','Aprendizagem'],
+  soci: ['Socialização|A socialização é o processo pelo qual aprendemos normas e valores de uma sociedade.|O que é socialização?|Aprender normas e valores sociais','Instituições sociais'],
+  liter: ['Narrador','Poesia lírica|Na poesia lírica, a voz poética exprime uma perspetiva ou experiência. O sujeito poético pode diferir do autor.|O sujeito poético é sempre o autor?|Não'],
+  aplic: ['Folhas de cálculo','Bases de dados|Uma base de dados relacional organiza informação em tabelas relacionadas. Uma chave primária identifica cada registo.|Para que serve uma chave primária?|Identificar um registo de forma única'],
+  multim: ['Narrativa audiovisual|Uma sequência audiovisual combina imagem e som para construir uma narrativa. A montagem organiza os planos.|Qual é a função da montagem?|Organizar os planos','Composição digital'],
+  materiais: ['Propriedades dos materiais|A resistência mecânica descreve a capacidade de um material suportar esforços.|Que propriedade indica resistência a esforços?|Resistência mecânica','Prototipagem'],
+  direito: ['Norma jurídica|Uma norma jurídica regula comportamentos e integra uma ordem jurídica.|Qual é a função de uma norma jurídica?|Regular comportamentos na ordem jurídica','Fontes do direito'],
+  rel: ['Valores e respeito|O diálogo entre pessoas com diferentes crenças exige respeito pela liberdade de consciência.|Que atitude favorece o diálogo entre crenças?|Respeito','Comunidade'],
+  proj: ['Planear um projeto|Define um objetivo, divide o trabalho em etapas e estabelece prazos para acompanhar o progresso.|O que deve ser definido primeiro?|O objetivo'],
+};
+
+// A seleção por ano é uma orientação inicial. As opções variam entre escolas e cursos.
+const yearSubjects = {
+  1:'pt mat meio ev em ef cid', 2:'pt mat meio ev em ef cid', 3:'pt mat meio ing ev em ef cid', 4:'pt mat meio ing ev em ef cid',
+  5:'pt mat cn hg ing ev em ef et tic cid rel', 6:'pt mat cn hg ing ev em ef et tic cid rel',
+  7:'pt mat cn fis hist geo ing fra esp ale ev ef tic cid rel',
+  8:'pt mat cn fis hist geo ing fra esp ale ev ef tic cid rel',
+  9:'pt mat cn fis hist geo ing fra esp ale ev ef tic cid rel',
+  10:'pt ef fil ing fra esp ale ma matb mats fqa bg econ geoa ha hd dg geom aplic proj rel',
+  11:'pt ef fil ing fra esp ale ma matb mats fqa bg econ geoa ha hd dg geom aplic proj rel',
+  12:'pt ef fil ing fra esp ale ma matb mats bio fis12 qui12 econ geoa ha hd dg geom psi soci liter aplic multim materiais direito proj rel'
+};
+const tracks = {
+  'Todas': [], 'Ciências e Tecnologias':['pt','ef','fil','ing','fra','esp','ale','ma','fqa','bg','bio','fis12','qui12','aplic','materiais','proj','rel'],
+  'Ciências Socioeconómicas':['pt','ef','fil','ing','fra','esp','ale','ma','econ','geoa','mats','psi','soci','direito','proj','rel'],
+  'Línguas e Humanidades':['pt','ef','fil','ing','fra','esp','ale','ha','geoa','mats','liter','soci','psi','direito','proj','rel'],
+  'Artes Visuais':['pt','ef','fil','ing','fra','esp','ale','dg','geom','matb','hd','multim','materiais','proj','rel']
+};
+function getLessons(year, track = 'Todas') {
+  const allowed = year < 10 || track === 'Todas' ? null : tracks[track];
+  return yearSubjects[year].split(' ').filter(id => !allowed || allowed.includes(id)).flatMap(id => {
+    const bank = lessonBank[id] || [];
+    const primary = ['pt','mat'].includes(id);
+    const index = primary ? year - 1 : id === 'meio' ? year - 1 : id === 'cn' || id === 'fis' ? Math.min(year - 5, bank.length - 1) : Math.max(0, year - (year >= 10 ? 10 : 7)) % Math.max(1, bank.length);
+    const rows = primary ? bank.slice(index, index + 1) : [bank[index] || bank[0]];
+    return rows.filter(Boolean).map((row, i) => {
+      const [title, explanation, question, answer] = row.split('|');
+      return {id: year + '-' + id + '-' + i, subject: id, title, explanation: explanation || 'Tema de aprofundamento. Consulta os apontamentos da disciplina e identifica os conceitos principais.', question: question || 'Que conceitos consegues explicar sobre este tema?', answer: answer || 'Revê a explicação e compara a tua resposta com os apontamentos da disciplina.'};
+    });
+  });
+}
+
+</script>
+<script>
+// Explicações e exercícios adicionais para os temas do catálogo.
+const topicDetails = {
+  'Contas nacionais':['O produto interno bruto mede o valor dos bens e serviços finais produzidos num território durante um período.','Que significa a sigla PIB?','Produto interno bruto'],
+  'Expansão marítima':['Nos séculos XV e XVI, navegadores portugueses estabeleceram rotas marítimas entre a Europa e outras regiões. O cabo da Boa Esperança situa-se no sul de África.','Que oceanos ligou a rota em torno do cabo?','Atlântico e Índico'],
+  'Genética':['Os genes são segmentos de ADN que contêm informação hereditária. Um alelo é uma versão de um gene.','O que é um alelo?','Uma versão de um gene'],
+  'Evolução das espécies':['A seleção natural pode alterar a frequência de características hereditárias numa população ao longo das gerações.','A evolução acontece num indivíduo durante a sua vida?','A evolução ocorre em populações ao longo de gerações'],
+  'Energia':['A energia pode transferir-se e transformar-se. A energia cinética está associada ao movimento.','Que energia tem um objeto devido ao movimento?','Energia cinética'],
+  'Reações químicas':['Numa reação química, os reagentes transformam-se em produtos. Os átomos são reorganizados.','Como se chamam as substâncias iniciais?','Reagentes'],
+  'Movimento':['Um corpo está em movimento quando a sua posição varia em relação a um referencial.','O movimento depende do referencial?','Sim'],
+  'Formação de Portugal':['A formação do reino português ocorreu no século XII. O reconhecimento de Afonso Henriques como rei foi um processo gradual.','Em que século se formou o reino português?','Século XII'],
+  'Revolução Industrial':['A industrialização iniciada na Grã Bretanha no século XVIII aumentou a produção mecanizada e transformou o trabalho.','Que fonte de energia alimentou muitas máquinas a vapor?','Carvão'],
+  'Liberalismo':['O liberalismo político valorizou a limitação do poder e a defesa de direitos individuais.','Que documento pode estabelecer limites ao poder político?','Uma constituição'],
+  'Clima e relevo':['O clima descreve padrões atmosféricos de longo prazo. O relevo influencia a temperatura e a precipitação.','Como tende a variar a temperatura com a altitude?','Diminui'],
+  'Globalização':['A globalização intensifica ligações económicas, culturais e sociais entre regiões do mundo.','Dá um exemplo de ligação económica global.','Comércio internacional'],
+  'Present perfect':['The present perfect uses have or has plus a past participle. It can connect a past event with the present.','Complete She ___ finished.','has'],
+  'Conditionals':['A first conditional sentence can describe a possible future result. Use if plus present simple, then will plus the base verb.','Complete If it rains, we ___ stay home.','will'],
+  'Passé composé':['O passé composé usa normalmente avoir ou être e um particípio passado. J’ai parlé significa falei.','Como se diz eu falei?','J’ai parlé'],
+  'Pretérito perfecto':['Em espanhol, o pretérito perfecto composto usa haber e um particípio. He hablado significa falei ou tenho falado, conforme o contexto.','Completa Yo ___ hablado.','he'],
+  'Compasso':['O compasso agrupa pulsações segundo uma organização regular. Em 3/4, cada compasso tem três tempos de semínima.','Quantos tempos de semínima tem um compasso 3/4?','Três'],
+  'Composição':['Uma composição visual organiza formas, cores e espaços. O contraste pode criar um ponto de atenção.','O que pode destacar um elemento visual?','O contraste'],
+  'Resistência':['A resistência física permite sustentar um esforço durante um período prolongado.','Que capacidade é trabalhada numa corrida longa?','Resistência'],
+  'Dados e gráficos':['Um gráfico representa dados visualmente. Um gráfico de barras permite comparar categorias.','Que gráfico é útil para comparar categorias?','Gráfico de barras'],
+  'Ética':['A ética examina razões para considerar ações corretas ou incorretas. Uma reflexão ética compara princípios e consequências.','O que deve acompanhar uma posição ética?','Uma justificação'],
+  'Limites e continuidade':['O limite descreve o valor de que uma função se aproxima quando a variável se aproxima de um ponto. Uma função contínua nesse ponto tem limite igual ao seu valor.','Uma função contínua em a satisfaz qual relação?','lim f(x) quando x tende a a é igual a f(a)'],
+  'Funções':['Uma função associa cada elemento do domínio a um único valor. O gráfico representa pares (x, f(x)).','Se f(x) = x + 2, quanto vale f(3)?','5'],
+  'Modelos financeiros':['O juro simples é calculado sobre o capital inicial. Para capital C, taxa r e tempo t, J = C × r × t.','Qual é o juro simples de 100 € a 5% durante um ano?','5 €'],
+  'Energia e potência':['A potência média é a energia transferida dividida pelo intervalo de tempo. Mede-se em watts.','Qual é a unidade SI de potência?','Watt'],
+  'Equilíbrio químico':['Num sistema em equilíbrio dinâmico, as velocidades das reações direta e inversa são iguais.','As concentrações variam obrigatoriamente no equilíbrio?','Não'],
+  'Respiração celular':['Na respiração aeróbia, a célula transfere energia de moléculas orgânicas para ATP, usando oxigénio.','Qual é a molécula que transfere energia para muitas atividades celulares?','ATP'],
+  'História da Terra':['A idade relativa ordena acontecimentos geológicos. Em estratos não deformados, os inferiores são geralmente mais antigos.','Qual dos estratos não deformados é geralmente mais antigo?','O inferior'],
+  'Contorno':['O contorno delimita a forma de um objeto. A variação da linha pode sugerir luz, volume ou distância.','O que delimita a forma de um objeto no desenho?','O contorno'],
+  'Sistema diédrico':['O sistema diédrico representa objetos por projeções em dois planos perpendiculares, horizontal e frontal.','Como se relacionam os dois planos?','São perpendiculares'],
+  'Biotecnologia':['A biotecnologia usa organismos ou componentes biológicos para desenvolver produtos e processos. A fermentação é um exemplo tradicional.','A produção de pão com levedura é um exemplo de biotecnologia?','Sim'],
+  'Ondas':['Uma onda transporta energia através de uma perturbação. A frequência indica o número de ciclos por segundo.','Qual é a unidade de frequência?','Hertz'],
+  'Ácidos e bases':['Na definição de Brønsted e Lowry, um ácido doa protões e uma base aceita protões.','Uma base aceita ou doa um protão?','Aceita'],
+  'Atividades económicas':['O setor primário inclui atividades como agricultura e pesca. O setor secundário transforma matérias primas.','A agricultura pertence a que setor?','Primário'],
+  'Ordenamento do território':['O ordenamento do território procura organizar usos do solo considerando população, recursos e ambiente.','Que decisão pode envolver ordenamento do território?','A localização de habitação ou serviços'],
+  'Renascimento':['O Renascimento europeu valorizou o estudo de autores clássicos e a observação. A perspetiva linear foi desenvolvida na representação artística.','Que técnica representa profundidade com pontos de fuga?','Perspetiva linear'],
+  'Revoluções liberais':['As revoluções liberais defenderam princípios como constituições e limites ao poder absoluto.','Que princípio limita a concentração do poder?','Separação de poderes'],
+  'Renascimento artístico':['O Renascimento artístico retomou referências clássicas e desenvolveu estudos de perspetiva e proporção.','Que técnica ajuda a representar profundidade?','Perspetiva'],
+  'Arte contemporânea':['A arte contemporânea utiliza materiais e meios diversos. Uma instalação pode transformar a experiência de um espaço.','Uma instalação pode incluir objetos e som?','Sim'],
+  'Aprendizagem':['Aprender envolve mudanças relativamente duradouras no conhecimento ou comportamento. A prática espaçada distribui a revisão ao longo do tempo.','O que é prática espaçada?','Revisão distribuída por várias sessões'],
+  'Instituições sociais':['As instituições sociais organizam práticas e normas em áreas como educação e família.','A escola pode ser uma instituição social?','Sim'],
+  'Narrador':['O narrador é a voz que conta uma história. Um narrador participante pode usar a primeira pessoa.','Que pessoa gramatical usa frequentemente um narrador participante?','Primeira pessoa'],
+  'Folhas de cálculo':['Uma folha de cálculo organiza valores em células. Uma fórmula começa habitualmente pelo sinal de igual.','Que sinal inicia uma fórmula?','='],
+  'Composição digital':['A composição digital combina elementos visuais em camadas. A ordem das camadas influencia o resultado.','O que pode ficar por cima de uma camada?','Outra camada'],
+  'Prototipagem':['Um protótipo é uma versão inicial de uma solução que permite explorar e avaliar ideias.','Para que serve um protótipo?','Para experimentar e avaliar uma solução'],
+  'Fontes do direito':['As fontes do direito são modos de produção ou reconhecimento de normas jurídicas. A lei é uma fonte importante.','Dá um exemplo de fonte do direito.','A lei'],
+  'Comunidade':['Uma comunidade reúne pessoas ligadas por um território, interesses ou práticas. A cooperação ajuda a resolver necessidades comuns.','Que atitude ajuda a vida em comunidade?','Cooperação']
+};
+for (const bank of Object.values(lessonBank)) {
+  for (let i = 0; i < bank.length; i++) {
+    if (!bank[i].includes('|') && topicDetails[bank[i]]) bank[i] = [bank[i], ...topicDetails[bank[i]]].join('|');
+  }
+}
+const corePractice = {
+  pt: [
+    'Palavras da escola|Palavras nomeiam pessoas e objetos. Livro e professora são exemplos de nomes.|Qual é o nome em o livro azul?|Livro',
+    'Letras e sons|A mesma letra pode representar sons diferentes. O c soa de modo diferente em casa e cinema.|As palavras casa e cinema começam com o mesmo som?|Não',
+    'Ordem alfabética|Para ordenar palavras, compara primeiro as letras iniciais. Se forem iguais, compara as seguintes.|Qual vem primeiro, bola ou barco?|Barco',
+    'Plural|Muitos nomes terminados em vogal formam o plural acrescentando s. Casa passa a casas.|Qual é o plural de livro?|Livros',
+    'Tempos verbais|O presente situa frequentemente uma ação no momento atual ou num hábito. O passado pode indicar uma ação já ocorrida.|Em ontem estudei, a ação está no presente ou no passado?|Passado',
+    'Pronomes pessoais|Os pronomes pessoais podem substituir grupos nominais. A Maria chegou pode tornar-se Ela chegou.|Que pronome pode substituir o Pedro em O Pedro chegou?|Ele',
+    'Constituintes da frase|Um grupo nominal pode ter um nome como núcleo. Em o livro novo, livro é o núcleo.|Qual é o núcleo de a casa antiga?|Casa',
+    'Coordenação|Uma conjunção coordenativa liga constituintes. E pode indicar adição, mas pode indicar oposição.|Que relação exprime mas?|Oposição',
+    'Discurso direto|O discurso direto reproduz palavras atribuídas a uma personagem. Pode ser introduzido por travessão ou aspas.|Que discurso reproduz diretamente a fala?|Discurso direto',
+    'Modalidade|A modalidade exprime a atitude do locutor perante o que diz. Talvez pode indicar possibilidade.|Que ideia exprime talvez?|Possibilidade',
+    'Estrutura do ensaio|Um ensaio pode organizar uma introdução, desenvolvimento e conclusão. Cada parágrafo deve contribuir para a ideia central.|Onde se sintetiza normalmente a posição final?|Na conclusão',
+    'Intertextualidade|Um texto pode dialogar com outro através de referências ou transformações. Reconhecer a referência amplia a interpretação.|O que é intertextualidade?|Relação entre textos'
+  ],
+  mat: [
+    'Decompor números|Um número pode ser formado por parcelas. O número 8 pode ser 5 + 3.|Escreve 9 como soma de 6 e outro número.|6 + 3',
+    'Dezenas e unidades|Uma dezena tem dez unidades. O número 34 tem três dezenas e quatro unidades.|Quantas unidades tem uma dezena?|10',
+    'Medidas de comprimento|O centímetro e o metro são unidades de comprimento. Um metro tem 100 centímetros.|Quantos centímetros tem 2 metros?|200',
+    'Perímetro|O perímetro é a medida do contorno de uma figura. Num quadrado, soma os quatro lados.|Qual é o perímetro de um quadrado de lado 3 cm?|12 cm',
+    'Múltiplos|Os múltiplos de 4 incluem 0, 4, 8 e 12. Um múltiplo resulta de multiplicar por um inteiro.|12 é múltiplo de 4?|Sim',
+    'Áreas|A área de um retângulo é o produto do comprimento pela largura.|Qual é a área de um retângulo de 3 cm por 5 cm?|15 cm²',
+    'Percentagens|Uma percentagem representa uma razão de denominador 100. Assim, 25% corresponde a 0,25.|Quanto é 25% de 80?|20',
+    'Estatística|A média aritmética obtém-se somando os valores e dividindo pelo número de valores.|Qual é a média de 2, 4 e 6?|4',
+    'Probabilidade|Se os resultados forem equiprováveis, divide os casos favoráveis pelo total de casos.|Qual é a probabilidade de sair cara numa moeda equilibrada?|1/2',
+    'Potências|Uma potência de base 2 e expoente 3 representa 2 × 2 × 2.|Quanto vale 2³?|8',
+    'Sistemas de equações|Um sistema reúne equações que devem ser satisfeitas simultaneamente. A substituição pode ajudar a resolvê-lo.|Se x + y = 5 e x = 2, quanto vale y?|3',
+    'Geometria no plano|A distância entre (0,0) e (3,4) calcula-se pelo teorema de Pitágoras.|Qual é essa distância?|5'
+  ]
+};
+const baseGetLessons = getLessons;
+getLessons = function(year, track = 'Todas') {
+  const base = baseGetLessons(year, track);
+  return base.flatMap(l => {
+    const result = [l];
+    let row = corePractice[l.subject]?.[year - 1];
+    if (!row) {
+      const bank = lessonBank[l.subject] || [];
+      row = bank.find(r => r.includes('|') && r.split('|')[0] !== l.title);
+    }
+    if (row) {
+      const [title, explanation, question, answer] = row.split('|');
+      if (title && explanation && question && answer) result.push({...l,id:l.id.replace(/-0$/,'-1'),title,explanation,question,answer});
+    }
+    return result;
+  });
+};
+
+</script>
+<script>
+// Ferramentas locais de estudo. As respostas e os cartões conservam a referência ao material.
+const learningUI = {review:null, exam:null, tutorResult:null};
+const normalizeStudy = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const localDate = (offset = 0) => {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+};
+const studyId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+function studyCards() {
+  const catalogCards = lessons().map(l => ({id:l.id,question:l.question,answer:l.answer,label:subjectName(l.subject),source:l.title}));
+  const sourceCards = state.sources.filter(s => Number(s.year) === Number(state.year)).flatMap(s =>
+    s.cards.map(c => ({...c,label:s.title,source:s.title})));
+  return [...catalogCards,...sourceCards];
+}
+function dueStudyCards() {
+  return studyCards().filter(c => !state.reviewSchedule[c.id] || state.reviewSchedule[c.id].due <= localDate())
+    .sort((a,b) => (state.reviewSchedule[a.id]?.due || '') .localeCompare(state.reviewSchedule[b.id]?.due || ''));
+}
+function studioPage() {
+  const due = dueStudyCards().length;
+  const sources = state.sources.filter(s => Number(s.year) === Number(state.year));
+  const plans = state.plans.filter(p => Number(p.year) === Number(state.year));
+  return head('Ferramentas de aprendizagem','Estúdio de estudo','Transforma apontamentos em cartões e prepara a próxima avaliação.') +
+    '<div class="studio-banner"><div><div class="eyebrow">Revisão espaçada</div><h2>' + due + ' cartões para rever</h2><p>As revisões seguintes são ajustadas à tua avaliação de cada resposta.</p></div>' +
+    '<button class="primary" data-review-start ' + (!due ? 'disabled' : '') + '>Começar revisão →</button></div>' +
+    '<div class="premium-grid section"><article class="premium-card"><span class="tag">Materiais</span><h3>Criar cartões</h3><p>Cola texto ou importa um ficheiro TXT ou Markdown. Os cartões usam frases do teu material.</p><button class="link-btn" data-source-new>Adicionar material →</button></article>' +
+    '<article class="premium-card"><span class="tag">Avaliação</span><h3>Teste de revisão</h3><p>Escolhe uma disciplina ou material e corrige as respostas no fim.</p><button class="link-btn" data-exam-setup>Preparar teste →</button></article>' +
+    '<article class="premium-card"><span class="tag">Objetivos</span><h3>Plano para exame</h3><p>Distribui as aulas pelos dias disponíveis até à avaliação.</p><button class="link-btn" data-plan-setup>Criar plano →</button></article></div>' +
+    '<section class="section"><div class="section-title"><div><h2>Os teus materiais</h2><p>Materiais guardados para este ano</p></div></div>' +
+    (sources.length ? '<div class="lesson-grid">' + sources.map(s => '<article class="lesson-card"><span class="tag">' + s.cards.length + ' cartões</span><h3>' + escapeText(s.title) + '</h3><p>' + escapeText(s.text.slice(0,120)) + '…</p><button class="link-btn" data-source-open="' + s.id + '">Ver cartões →</button></article>').join('') + '</div>' : '<div class="empty">Adiciona os teus apontamentos para criar a primeira coleção.</div>') + '</section>' +
+    '<section class="section"><div class="section-title"><div><h2>Planos de exame</h2><p>Segue as sessões que programaste</p></div></div>' +
+    (plans.length ? plans.map(p => '<article class="card" style="margin-bottom:12px"><div class="section-title"><div><h3>' + escapeText(p.title) + '</h3><p>Até ' + escapeText(p.end) + ' · ' + p.minutes + ' min por sessão</p></div><button class="link-btn" data-plan-open="' + p.id + '">Abrir →</button></div></article>').join('') : '<div class="empty">Ainda não criaste planos para este ano.</div>') + '</section>';
+}
+const stopStudyWords = new Set('para pelo pela pelos pelas como mais esta este estas estes uma umas uns dos das com que são ser tem uma seu sua seus suas entre sobre quando onde porque isso esse essa eles elas muito pode podem'.split(' '));
+function extractStudyCards(text, sourceId) {
+  const sentences = text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]?/g) || [];
+  return sentences.map(s => s.trim()).filter(s => s.length >= 30 && s.length <= 420).slice(0,30).map((s,i) => {
+    const words = s.match(/[A-Za-zÀ-ÿ]{5,}/g) || [];
+    const word = words.filter(w => !stopStudyWords.has(normalizeStudy(w))).sort((a,b) => b.length-a.length)[0];
+    if (!word) return null;
+    return {id:sourceId + '-' + i,question:'Completa a frase: ' + s.replace(word,'_____'),answer:word,context:s};
+  }).filter(Boolean);
+}
+function sourceSetup() {
+  dialog('Adicionar material','<form id="sourceForm"><div class="field"><label for="sourceTitle">Título do material</label><input id="sourceTitle" name="title" required maxlength="100"></div>' +
+    '<div class="field"><label for="sourceFile">Importar TXT ou Markdown</label><input type="file" id="sourceFile" accept=".txt,.md,text/plain,text/markdown"></div>' +
+    '<div class="field"><label for="sourceText">Apontamentos</label><textarea id="sourceText" name="text" rows="8" required minlength="30" placeholder="Cola aqui o texto que queres estudar…"></textarea></div>' +
+    '<p class="small muted">Os cartões são extraídos das frases do texto e podem ser revistos antes de guardar.</p>' +
+    '<div class="dialog-actions"><button class="primary">Gerar prévia</button></div></form>');
+}
+let pendingSource = null;
+function previewSource(title,text) {
+  const id = studyId(), cards = extractStudyCards(text,id);
+  if (!cards.length) { notify('Acrescenta pelo menos uma frase completa.'); return; }
+  pendingSource = {id,title,text,cards,year:Number(state.year)};
+  dialog('Prévia dos cartões','<p class="muted">Edita as perguntas e respostas antes de guardar.</p><form id="sourcePreview">' +
+    cards.map((c,i) => '<div class="preview-card"><div class="eyebrow">Cartão ' + (i+1) + '</div>' +
+      '<div class="field"><label>Pergunta</label><textarea name="q' + i + '" rows="2" required>' + escapeText(c.question) + '</textarea></div>' +
+      '<div class="field"><label>Resposta</label><input name="a' + i + '" value="' + escapeText(c.answer) + '" required></div>' +
+      '<label class="small"><input type="checkbox" name="keep' + i + '" checked> Incluir cartão</label></div>').join('') +
+    '<div class="dialog-actions"><button class="primary">Guardar coleção</button></div></form>');
+}
+function sourceOpen(id) {
+  const source = state.sources.find(s => s.id === id);
+  if (!source) return;
+  dialog(source.title, '<p class="muted">' + source.cards.length + ' cartões nesta coleção.</p>' +
+    source.cards.map(c => '<div class="preview-card"><b>' + escapeText(c.question) + '</b><p class="muted small">' + escapeText(c.answer) + '</p></div>').join('') +
+    '<div class="dialog-actions"><button class="ghost" data-source-delete="' + source.id + '">Apagar coleção</button></div>');
+}
+function startReview() {
+  const queue = dueStudyCards();
+  if (!queue.length) { notify('Não há cartões pendentes.'); return; }
+  learningUI.review = {queue,index:0,revealed:false};
+  showReview();
+}
+function showReview() {
+  const r = learningUI.review;
+  if (!r || r.index >= r.queue.length) {
+    dialog('Revisão concluída','<p>Reviste ' + (r?.index || 0) + ' cartões. As próximas revisões foram agendadas.</p><button class="primary" data-close>Fechar</button>');
+    learningUI.review = null; render(); return;
+  }
+  const c = r.queue[r.index];
+  dialog('Revisão espaçada','<span class="tag">' + escapeText(c.label) + ' · ' + (r.index+1) + '/' + r.queue.length + '</span>' +
+    '<div class="progress" style="margin-top:14px"><i style="width:' + (r.index/r.queue.length*100) + '%"></i></div>' +
+    '<p class="lesson-text" style="margin-top:18px">' + escapeText(c.question) + '</p>' +
+    (r.revealed ? '<div class="question"><b>Resposta</b><p>' + escapeText(c.answer) + '</p>' +
+      (c.context ? '<p class="small muted">' + escapeText(c.context) + '</p>' : '') + '</div>' +
+      '<p class="small muted" style="margin-top:16px">Como correu a tua resposta?</p><div class="dialog-actions">' +
+      [['again','Repetir hoje'],['hard','Difícil'],['good','Boa'],['easy','Fácil']].map(([key,label]) => '<button class="ghost" data-rate="' + key + '">' + label + '</button>').join('') + '</div>' :
+      '<button class="primary" data-review-reveal>Revelar resposta</button>'));
+}
+function rateReview(rating) {
+  const r = learningUI.review, c = r?.queue[r.index];
+  if (!c || !r.revealed) return;
+  const previous = state.reviewSchedule[c.id]?.interval || 1;
+  const interval = rating === 'again' ? 0 : rating === 'hard' ? 1 : rating === 'good' ? Math.max(2,Math.round(previous*1.8)) : Math.max(4,Math.round(previous*2.7));
+  state.reviewSchedule[c.id] = {interval:Math.min(interval,180),due:localDate(Math.min(interval,180)),rating,seen:(state.reviewSchedule[c.id]?.seen || 0)+1};
+  if (!state.reviewed.includes(c.id)) state.reviewed.push(c.id);
+  persist(); r.index++; r.revealed = false; showReview();
+}
+function examSetup() {
+  dialog('Preparar teste','<form id="examForm"><div class="field"><label for="examGroup">Conteúdo</label><select id="examGroup" name="group">' +
+    '<option value="all">Todas as disciplinas</option>' + subjects().map(id => '<option value="subject:' + id + '">' + escapeText(subjectName(id)) + '</option>').join('') +
+    state.sources.filter(s => Number(s.year) === Number(state.year)).map(s => '<option value="source:' + s.id + '">' + escapeText(s.title) + '</option>').join('') +
+    '</select></div><div class="field"><label for="examCount">Número de perguntas</label><input id="examCount" name="count" type="number" min="1" max="30" value="10" required></div>' +
+    '<p class="small muted">Responde primeiro e compara depois com a solução. A classificação usa a tua avaliação de cada resposta.</p><button class="primary">Iniciar teste</button></form>');
+}
+function startExam(group,count) {
+  let list = studyCards();
+  if (group.startsWith('subject:')) {
+    const ids = new Set(lessons().filter(l => l.subject === group.slice(8)).map(l => l.id));
+    list = list.filter(c => ids.has(c.id));
+  }
+  if (group.startsWith('source:')) {
+    const ids = new Set((state.sources.find(s => s.id === group.slice(7))?.cards || []).map(c => c.id));
+    list = list.filter(c => ids.has(c.id));
+  }
+  if (!list.length) { notify('Não há perguntas neste conteúdo.'); return; }
+  for (let i=list.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [list[i],list[j]]=[list[j],list[i]]; }
+  learningUI.exam = {queue:list.slice(0,Number(count)),index:0,correct:0,results:[],revealed:false};
+  showExam();
+}
+function showExam() {
+  const e = learningUI.exam;
+  if (!e) return;
+  if (e.index >= e.queue.length) {
+    const percent = Math.round(e.correct/e.queue.length*100);
+    state.attempts.push({date:localDate(),year:state.year,correct:e.correct,total:e.queue.length,results:e.results});
+    persist();
+    dialog('Resultado do teste','<div class="studio-banner"><div><div class="eyebrow">Resultado</div><h2>' + percent + '%</h2><p>' + e.correct + ' de ' + e.queue.length + ' respostas corretas, segundo a tua correção.</p></div></div>' +
+      '<h3>Para rever</h3>' + (e.results.filter(x => !x.correct).map(x => '<div class="preview-card"><b>' + escapeText(x.question) + '</b><p>' + escapeText(x.answer) + '</p></div>').join('') || '<p>Não assinalaste respostas incorretas.</p>') +
+      '<div class="dialog-actions"><button class="primary" data-close>Fechar</button><button class="ghost" data-review-start>Rever cartões</button></div>');
+    learningUI.exam = null; return;
+  }
+  const c = e.queue[e.index];
+  dialog('Teste de revisão','<span class="tag">' + (e.index+1) + '/' + e.queue.length + ' · ' + escapeText(c.label) + '</span>' +
+    '<p class="lesson-text" style="margin-top:16px">' + escapeText(c.question) + '</p>' +
+    (e.revealed ? '<div class="question"><b>Correção</b><p>' + escapeText(c.answer) + '</p></div><p class="small muted">Compara com a tua resposta.</p>' +
+      '<div class="dialog-actions"><button class="primary" data-exam-rate="yes">Correta</button><button class="ghost" data-exam-rate="no">Incorreta</button></div>' :
+      '<textarea id="examAnswer" rows="3" placeholder="Escreve a tua resposta (opcional)"></textarea><div class="dialog-actions"><button class="primary" data-exam-reveal>Ver correção</button></div>'));
+}
+function planSetup() {
+  dialog('Criar plano de exame','<form id="planForm"><div class="field"><label for="planSubject">Disciplina</label><select id="planSubject" name="subject">' +
+    subjects().map(id => '<option value="' + id + '">' + escapeText(subjectName(id)) + '</option>').join('') + '</select></div>' +
+    '<div class="field"><label for="planEnd">Data do exame</label><input id="planEnd" name="end" type="date" min="' + localDate(1) + '" value="' + localDate(7) + '" required></div>' +
+    '<div class="field"><label for="planMinutes">Minutos por dia</label><input id="planMinutes" name="minutes" type="number" min="5" max="180" value="25" required></div>' +
+    '<button class="primary">Criar plano diário</button></form>');
+}
+function makePlan(subject,end,minutes) {
+  const list = lessons().filter(l => l.subject === subject).sort((a,b) => Number(state.completed.includes(a.id))-Number(state.completed.includes(b.id)));
+  if (!list.length || end <= localDate()) { notify('Escolhe uma disciplina e uma data futura.'); return; }
+  const days = Math.min(60,Math.max(1,Math.round((new Date(end+'T12:00:00')-new Date(localDate()+'T12:00:00'))/86400000)));
+  const sessions = Array.from({length:days},(_,i) => {
+    const l = list[i % list.length];
+    return {date:localDate(i),lesson:l.id,title:l.title,done:false};
+  });
+  const plan = {id:studyId(),year:Number(state.year),subject,title:'Exame de ' + subjectName(subject),end,minutes:Number(minutes),sessions};
+  state.plans.push(plan); persist(); $('dialog').close(); render(); planOpen(plan.id);
+}
+function planOpen(id) {
+  const p = state.plans.find(x => x.id === id); if (!p) return;
+  dialog(p.title,'<p class="muted">' + p.minutes + ' minutos por dia · ' + p.sessions.filter(s => s.done).length + '/' + p.sessions.length + ' sessões concluídas</p>' +
+    p.sessions.map((s,i) => '<label class="list-row"><input type="checkbox" data-plan-check="' + p.id + ':' + i + '" ' + (s.done ? 'checked' : '') + '><span class="grow"><b>' + escapeText(s.title) + '</b><div class="small muted">' + s.date + (i >= lessons().filter(l => l.subject === p.subject).length ? ' · Revisão' : '') + '</div></span></label>').join('') +
+    '<div class="dialog-actions"><button class="ghost" data-plan-delete="' + p.id + '">Apagar plano</button></div>');
+}
+function tutorPage() {
+  return head('Tutor guiado','Explora uma dúvida','Resolve equações simples por etapas ou encontra uma explicação no catálogo.') +
+    '<section class="card ai-panel"><div class="section-title"><div><div class="eyebrow">Tutor com IA</div><h2>Explicação personalizada</h2></div><span class="tag" id="aiStatus">A verificar ligação</span></div>' +
+    '<p class="muted small">Usa um modelo local para explicar uma pergunta, orientar a resolução ou comentar uma fotografia.</p>' +
+    '<form id="aiForm"><div class="toolbar"><select id="aiMode" aria-label="Modo do tutor"><option value="guided">Orientação por etapas</option><option value="solve">Resolução explicada</option><option value="exam">Preparação de exame</option></select>' +
+    '<select id="aiModel" aria-label="Modelo local"><option value="">Modelo local</option></select></div>' +
+    '<div class="field"><label for="aiQuestion">A tua pergunta</label><textarea id="aiQuestion" rows="3" placeholder="Escreve a dúvida ou descreve a fotografia…"></textarea></div>' +
+    '<div class="field"><label for="aiImage">Fotografia opcional</label><input id="aiImage" type="file" accept="image/*"></div>' +
+    '<button class="primary" id="aiSubmit">Perguntar ao tutor</button></form><div id="aiConversation" aria-live="polite"></div></section>' +
+    '<div class="split"><section class="card"><h2>Equações do 1.º grau</h2><p class="muted">Introduz uma equação como 3x + 5 = 20. Também podes usar x nos dois membros.</p>' +
+    '<form id="mathTutorForm"><div class="field"><label for="equation">Equação</label><input id="equation" name="equation" placeholder="3x + 5 = 20" required></div><button class="primary">Mostrar primeiro passo</button></form><div id="mathResult"></div></section>' +
+    '<section class="card"><h2>Encontrar uma explicação</h2><p class="muted">Pesquisa um tema nas aulas do teu ano.</p><form id="topicTutorForm"><div class="field"><label for="topicQuery">Tema</label><input id="topicQuery" name="query" placeholder="Ex. frações" required></div><button class="secondary">Procurar aulas</button></form><div id="topicResult"></div></section></div>' +
+    '<div class="notice">As ferramentas de equações e pesquisa funcionam sem IA. Para respostas abertas, inicia o servidor StudyPro com um modelo Ollama disponível.</div>';
+}
+function parseLinearSide(s) {
+  s = s.replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.');
+  if (!s || !/^[+\-\d.x]+$/.test(s)) return null;
+  const terms = s.match(/[+-]?[^+-]+/g) || [];
+  if (terms.join('') !== s) return null;
+  let a=0,b=0;
+  for (const term of terms) {
+    if (term.includes('x')) {
+      if (!/^[+-]?(?:\d+(?:\.\d+)?)?x$/.test(term)) return null;
+      const n = term.replace('x',''); a += n === '' || n === '+' ? 1 : n === '-' ? -1 : Number(n);
+    } else {
+      if (!/^[+-]?\d+(?:\.\d+)?$/.test(term)) return null;
+      b += Number(term);
+    }
+  }
+  return {a,b};
+}
+function solveLinear(raw) {
+  const sides = raw.split('=');
+  if (sides.length !== 2) return null;
+  const left = parseLinearSide(sides[0]), right = parseLinearSide(sides[1]);
+  if (!left || !right) return null;
+  const a=left.a-right.a, b=right.b-left.b;
+  if (!a) return [ 'Reúne os termos com x e os termos constantes.', b === 0 ? 'A igualdade é verdadeira para qualquer x.' : 'A igualdade é impossível. Não há solução.' ];
+  const x = b/a;
+  return ['Reúne os termos com x no primeiro membro e as constantes no segundo.',
+    a + 'x = ' + b, 'Divide ambos os membros por ' + a + '.', 'x = ' + Number(x.toFixed(8))];
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.more !== undefined) dialog('Mais opções', '<div class="dialog-actions">' + navItems.filter(n => !['inicio','catalogo','cartoes'].includes(n[0])).map(([key,label]) => '<button class="ghost" data-go="' + key + '">' + label + '</button>').join('') + '</div>');
+  else if (d.sourceNew !== undefined) sourceSetup();
+  else if (d.sourceOpen) sourceOpen(d.sourceOpen);
+  else if (d.sourceDelete) { state.sources = state.sources.filter(s => s.id !== d.sourceDelete); persist(); $('dialog').close(); render(); notify('Coleção apagada.'); }
+  else if (d.reviewStart !== undefined) startReview();
+  else if (d.reviewReveal !== undefined && learningUI.review) { learningUI.review.revealed = true; showReview(); }
+  else if (d.rate) rateReview(d.rate);
+  else if (d.examSetup !== undefined) examSetup();
+  else if (d.examReveal !== undefined && learningUI.exam) { learningUI.exam.revealed = true; showExam(); }
+  else if (d.examRate && learningUI.exam) {
+    const ex = learningUI.exam, c = ex.queue[ex.index], correct = d.examRate === 'yes';
+    if (!ex.revealed || !c) return;
+    if (correct) ex.correct++;
+    ex.results.push({question:c.question,answer:c.answer,correct}); ex.index++; ex.revealed=false; showExam();
+  }
+  else if (d.planSetup !== undefined) planSetup();
+  else if (d.planOpen) planOpen(d.planOpen);
+  else if (d.planDelete) { state.plans = state.plans.filter(p => p.id !== d.planDelete); persist(); $('dialog').close(); render(); }
+});
+document.addEventListener('change', async e => {
+  if (e.target.id === 'sourceFile' && e.target.files[0]) {
+    const file = e.target.files[0];
+    if (!/\.(txt|md)$/i.test(file.name) || file.size > 200000) { notify('Escolhe um TXT ou Markdown até 200 KB.'); return; }
+    $('sourceText').value = await file.text();
+    if (!$('sourceTitle').value) $('sourceTitle').value = file.name.replace(/\.[^.]+$/,'');
+  }
+  if (e.target.dataset.planCheck) {
+    const [id,index] = e.target.dataset.planCheck.split(':');
+    const p = state.plans.find(x => x.id === id);
+    if (p?.sessions[Number(index)]) { p.sessions[Number(index)].done = e.target.checked; persist(); }
+  }
+});
+document.addEventListener('submit', e => {
+  const id = e.target.id;
+  if (!['sourceForm','sourcePreview','examForm','planForm','mathTutorForm','topicTutorForm'].includes(id)) return;
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (id === 'sourceForm') previewSource(String(f.get('title')).trim(),String(f.get('text')).trim());
+  if (id === 'sourcePreview' && pendingSource) {
+    pendingSource.cards = pendingSource.cards.map((c,i) => ({...c,question:String(f.get('q'+i)).trim(),answer:String(f.get('a'+i)).trim(),keep:f.has('keep'+i)})).filter(c => c.keep);
+    if (!pendingSource.cards.length) { notify('Seleciona pelo menos um cartão.'); return; }
+    state.sources.push(pendingSource); pendingSource=null; persist(); $('dialog').close(); render(); notify('Coleção guardada.');
+  }
+  if (id === 'examForm') startExam(String(f.get('group')),Number(f.get('count')));
+  if (id === 'planForm') makePlan(String(f.get('subject')),String(f.get('end')),Number(f.get('minutes')));
+  if (id === 'mathTutorForm') {
+    const steps = solveLinear(String(f.get('equation')));
+    $('mathResult').innerHTML = steps ? '<div class="question"><b>Resolução guiada</b>' + steps.map((s,i) => '<details ' + (i === 0 ? 'open' : '') + '><summary>Passo ' + (i+1) + '</summary><p>' + escapeText(s) + '</p></details>').join('') + '</div>' :
+      '<p class="notice">Usa uma equação linear como 3x + 5 = 20, sem parênteses ou frações.</p>';
+  }
+  if (id === 'topicTutorForm') {
+    const q = normalizeStudy(f.get('query'));
+    const found = lessons().filter(l => normalizeStudy(l.title + ' ' + subjectName(l.subject) + ' ' + l.explanation).includes(q)).slice(0,8);
+    $('topicResult').innerHTML = found.length ? found.map(l => '<div class="preview-card"><b>' + escapeText(l.title) + '</b><p class="small muted">' + escapeText(l.explanation) + '</p><button class="link-btn" data-lesson="' + l.id + '">Abrir aula →</button></div>').join('') : '<p class="muted">Nenhuma aula encontrada. Experimenta outro termo.</p>';
+  }
+});
+const aiHistory = [];
+let aiStatusCache = null;
+async function initLocalAI() {
+  const status = $('aiStatus'), model = $('aiModel'), submit = $('aiSubmit');
+  if (!status || !model || !submit) return;
+  if (location.protocol === 'file:') {
+    status.textContent = 'Servidor necessário'; submit.disabled = true;
+    status.title = 'Abre a aplicação através do servidor StudyPro.';
+    return;
+  }
+  try {
+    const data = aiStatusCache || await (await fetch('/api/ai/status')).json();
+    aiStatusCache = data.models?.length ? data : null;
+    if (!$('aiStatus')) return;
+    $('aiStatus').textContent = data.models?.length ? 'Modelo disponível' : 'Sem modelo local';
+    $('aiModel').innerHTML = data.models?.length ? data.models.map(n => '<option>' + escapeText(n) + '</option>').join('') : '<option value="">Sem modelo</option>';
+    $('aiSubmit').disabled = !data.models?.length;
+    if (!data.models?.length) $('aiStatus').title = 'Ollama e um modelo local são necessários.';
+    drawAIHistory();
+  } catch {
+    if ($('aiStatus')) { $('aiStatus').textContent = 'Ligação indisponível'; $('aiSubmit').disabled = true; }
+  }
+}
+function drawAIHistory() {
+  const el = $('aiConversation');
+  if (!el) return;
+  el.innerHTML = aiHistory.map(m => '<div class="ai-message ' + m.role + '"><b>' + (m.role === 'user' ? 'Tu' : 'Tutor') +
+    '</b><div>' + escapeText(m.content) + '</div></div>').join('');
+}
+function imageBase64(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = reject; reader.readAsDataURL(file);
+  });
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'aiForm') return;
+  e.preventDefault();
+  const question = $('aiQuestion').value.trim(), file = $('aiImage').files[0];
+  if (!question && !file) { notify('Escreve uma pergunta ou escolhe uma fotografia.'); return; }
+  if (file && file.size > 8000000) { notify('Escolhe uma fotografia até 8 MB.'); return; }
+  const model = $('aiModel').value, mode = $('aiMode').value, button = $('aiSubmit');
+  if (!model) return;
+  button.disabled = true; button.textContent = 'A preparar resposta…';
+  try {
+    const image = file ? await imageBase64(file) : '';
+    const response = await fetch('/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question,image,model,mode,year:state.year,history:aiHistory.slice(-8)})});
+    const result = await response.json();
+    if (!response.ok || !result.answer) throw Error(result.error || 'O tutor não devolveu uma resposta.');
+    aiHistory.push({role:'user',content:question + (file ? (question ? ' · ' : '') + 'Fotografia enviada' : '')},
+      {role:'assistant',content:result.answer});
+    if (aiHistory.length > 20) aiHistory.splice(0,aiHistory.length-20);
+    if ($('aiQuestion')) { $('aiQuestion').value = ''; $('aiImage').value = ''; }
+    drawAIHistory();
+  } catch (error) { notify(error.message || 'Não foi possível contactar o tutor.'); }
+  finally { if ($('aiSubmit')) { $('aiSubmit').disabled = false; $('aiSubmit').textContent = 'Perguntar ao tutor'; } }
+});
+
+</script>
+<script>
+function resourcesPage() {
+  return head('Disponível para todos','Recursos de estudo','Todas estas ferramentas fazem parte da versão normal da StudyPro.') +
+    '<div class="premium-grid">' +
+    resourceCard('Avaliação','Teste de revisão','Escolhe uma disciplina ou material e corrige as respostas.','data-exam-setup','Preparar teste') +
+    resourceCard('Planeamento','Plano de exame','Distribui aulas por dias até à data da avaliação.','data-plan-setup','Criar plano') +
+    resourceCard('Coleção','Aulas guardadas','Consulta as aulas que marcaste com uma estrela.','data-saved','Ver coleção') +
+    resourceCard('Memória','Revisão espaçada','Revê cartões na data indicada pela tua dificuldade.','data-review-start','Começar revisão') +
+    resourceCard('Materiais','Estúdio','Cria cartões a partir dos teus apontamentos.','data-go="studio"','Abrir estúdio') +
+    resourceCard('Tutor','Tutor de estudo','Resolve equações e consulta o tutor com IA local.','data-go="tutor"','Abrir tutor') + '</div>';
+}
+function resourceCard(tag,title,description,action,label) {
+  return '<article class="premium-card"><span class="tag">' + tag + '</span><h3>' + title + '</h3><p>' + description +
+    '</p><button class="link-btn" ' + action + '>' + label + ' →</button></article>';
+}
+const premiumPrices = {monthly:{price:'4,99 €',period:'mês'},yearly:{price:'39,99 €',period:'ano'}};
+function premiumDashboard() {
+  const period = state.premiumPeriod === 'yearly' ? 'yearly' : 'monthly', price = premiumPrices[period];
+  const active = !!state.premiumPreview;
+  return '<div class="premium-banner premium-hero"><div class="eyebrow">StudyPro Premium</div><h1>Treino avançado para exames.</h1>' +
+    '<p>Simulações cronometradas, análise por tema e planos que dão prioridade às tuas dificuldades.</p></div>' +
+    '<section class="pricing-layout"><div><div class="eyebrow">Ferramentas Premium</div><h2>O que podes fazer</h2>' +
+    '<div class="premium-grid">' +
+    resourceCard('Simulação','Exame cronometrado','Responde a perguntas de escolha múltipla com classificação automática.','data-advanced-setup="exam"','Preparar exame') +
+    resourceCard('Adaptação',' Treino adaptativo','Pratica primeiro os temas em que falhaste nos testes.','data-advanced-setup="adaptive"','Iniciar treino') +
+    resourceCard('Análise','Mapa de domínio','Consulta o desempenho por disciplina e as perguntas a rever.','data-advanced-report','Ver análise') +
+    resourceCard('Estratégia','Plano de recuperação','Cria sete dias de treino com prioridade para os temas mais difíceis.','data-advanced-plan','Criar plano') +
+    '</div></div><aside class="card price-card"><span class="tag gold">Premium</span><h2>Escolhe o período</h2>' +
+    '<div class="period-switch"><button class="' + (period === 'monthly' ? 'selected' : '') + '" data-period="monthly">Mensal</button>' +
+    '<button class="' + (period === 'yearly' ? 'selected' : '') + '" data-period="yearly">Anual</button></div>' +
+    '<div class="price-value">' + price.price + '<span> / ' + price.period + '</span></div>' +
+    (period === 'yearly' ? '<p class="small muted">Equivale a 3,33 € por mês.</p>' : '<p class="small muted">Preço proposto para a versão mensal.</p>') +
+    '<button class="primary" data-premium-toggle>' + (active ? 'Desativar prévia' : 'Ativar prévia Premium') + '</button>' +
+    '<p class="small muted">Prévia local gratuita. Os preços são propostos e ainda não há cobrança.</p></aside></section>' +
+    (active && state.focusPlans.some(p => Number(p.year) === Number(state.year)) ? '<section class="section card"><h2>Os teus planos de recuperação</h2>' +
+      state.focusPlans.filter(p => Number(p.year) === Number(state.year)).map(p => '<div class="list-row"><span>' + escapeText(p.days[0]?.date || '') + ' · ' +
+      p.days.filter(d => d.done).length + '/7 sessões</span><button class="link-btn" data-recovery-open="' + p.id + '">Abrir plano →</button></div>').join('') + '</section>' : '') +
+    '<div class="notice">Os recursos normais continuam disponíveis em <button class="link-btn" data-go="recursos">Recursos</button> e no Estúdio. ' +
+    (active ? 'A prévia Premium está ativa.' : 'Ativa a prévia para experimentar as ferramentas avançadas.') + '</div>';
+}
+function shuffleStudy(list) {
+  const copy = [...list];
+  for (let i=copy.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [copy[i],copy[j]]=[copy[j],copy[i]]; }
+  return copy;
+}
+function advancedPool(subject = 'all') {
+  return lessons().filter(l => subject === 'all' || l.subject === subject).map(l => ({
+    id:l.id,subject:l.subject,question:l.question,answer:l.answer,title:l.title
+  }));
+}
+function advancedHistory() { return state.advancedAttempts.filter(a => Number(a.year) === Number(state.year)); }
+function masteryRows() {
+  const totals = {};
+  for (const attempt of advancedHistory()) for (const result of attempt.results) {
+    const row = totals[result.subject] ||= {subject:result.subject,correct:0,total:0,misses:[]};
+    row.total++; if (result.correct) row.correct++; else row.misses.push(result);
+  }
+  return Object.values(totals).sort((a,b) => a.correct/a.total - b.correct/b.total);
+}
+function advancedSetup(mode) {
+  if (!state.premiumPreview) { notify('Ativa a prévia Premium para experimentar.'); return; }
+  const adaptive = mode === 'adaptive';
+  dialog(adaptive ? 'Treino adaptativo' : 'Exame cronometrado',
+    '<form id="advancedForm"><input type="hidden" name="mode" value="' + mode + '">' +
+    '<div class="field"><label for="advancedSubject">Disciplina</label><select id="advancedSubject" name="subject"><option value="all">Todas</option>' +
+    subjects().map(id => '<option value="' + id + '">' + escapeText(subjectName(id)) + '</option>').join('') + '</select></div>' +
+    '<div class="field"><label for="advancedCount">Perguntas</label><input id="advancedCount" name="count" type="number" min="1" max="30" value="10" required></div>' +
+    (adaptive ? '<p class="small muted">O treino prioriza erros anteriores. Se ainda não houver resultados, usa o catálogo.</p>' :
+      '<div class="field"><label for="advancedMinutes">Tempo em minutos</label><input id="advancedMinutes" name="minutes" type="number" min="1" max="120" value="15" required></div>') +
+    '<button class="primary">Começar</button></form>');
+}
+let advancedSession = null, advancedTimer = null;
+function clearAdvancedTimer() { if (advancedTimer) clearInterval(advancedTimer); advancedTimer = null; }
+function startAdvanced(mode,subject,count,minutes) {
+  const pool = advancedPool(subject), all = advancedPool();
+  const wrong = new Set(advancedHistory().flatMap(a => a.results.filter(r => !r.correct).map(r => r.id)));
+  const ordered = shuffleStudy(pool).sort((a,b) => mode === 'adaptive' ? Number(wrong.has(b.id))-Number(wrong.has(a.id)) : 0);
+  const questions = [];
+  for (const q of ordered) {
+    const candidates = [...shuffleStudy(all.filter(x => x.subject === q.subject)),...shuffleStudy(all)];
+    const seen = new Set([normalizeStudy(q.answer)]);
+    const alternatives = [];
+    for (const c of candidates) {
+      const key = normalizeStudy(c.answer);
+      if (key && !seen.has(key)) { seen.add(key); alternatives.push(c.answer); }
+      if (alternatives.length === 3) break;
+    }
+    if (alternatives.length === 3) questions.push({...q,options:shuffleStudy([q.answer,...alternatives])});
+    if (questions.length >= count) break;
+  }
+  if (!questions.length) { notify('Não há respostas suficientes para criar opções.'); return; }
+  clearAdvancedTimer();
+  advancedSession = {mode,questions,index:0,results:[],selected:null,deadline:mode === 'exam' ? Date.now()+minutes*60000 : null};
+  showAdvanced();
+  if (mode === 'exam') advancedTimer = setInterval(() => {
+    if (!advancedSession || !$('dialog').open) { clearAdvancedTimer(); return; }
+    if (Date.now() >= advancedSession.deadline) { finishAdvanced(true); return; }
+    const clock = $('advancedClock');
+    if (clock) clock.textContent = formatRemaining(advancedSession.deadline-Date.now());
+  },1000);
+}
+function formatRemaining(ms) {
+  const seconds = Math.max(0,Math.ceil(ms/1000));
+  return String(Math.floor(seconds/60)).padStart(2,'0') + ':' + String(seconds%60).padStart(2,'0');
+}
+function showAdvanced() {
+  const s = advancedSession, q = s.questions[s.index];
+  if (!q) { finishAdvanced(false); return; }
+  dialog(s.mode === 'exam' ? 'Exame cronometrado' : s.mode === 'diagnostic' ? 'Diagnóstico nacional' : 'Treino adaptativo',
+    '<div class="section-title"><span class="tag">Pergunta ' + (s.index+1) + '/' + s.questions.length + '</span>' +
+    (s.deadline ? '<b id="advancedClock" class="timer">' + formatRemaining(s.deadline-Date.now()) + '</b>' : '') + '</div>' +
+    '<div class="progress"><i style="width:' + (s.index/s.questions.length*100) + '%"></i></div>' +
+    '<p class="lesson-text" style="margin-top:16px">' + escapeText(q.question) + '</p>' +
+    '<div class="answer-options">' + q.options.map((o,i) => '<label><input type="radio" name="advancedAnswer" value="' + i + '"><span>' + escapeText(o) + '</span></label>').join('') + '</div>' +
+    '<div class="dialog-actions"><button class="primary" data-advanced-next>Confirmar resposta</button></div>');
+}
+function nextAdvanced() {
+  const s = advancedSession;
+  if (!s) return;
+  if (s.deadline && Date.now() >= s.deadline) { finishAdvanced(true); return; }
+  const selected = document.querySelector('input[name="advancedAnswer"]:checked');
+  if (!selected) { notify('Escolhe uma resposta.'); return; }
+  const q = s.questions[s.index], answer = q.options[Number(selected.value)];
+  s.results.push({id:q.id,subject:q.subject,question:q.question,answer:q.answer,selected:answer,correct:answer === q.answer});
+  s.index++; showAdvanced();
+}
+function finishAdvanced(timedOut) {
+  const s = advancedSession; if (!s) return;
+  clearAdvancedTimer();
+  if (timedOut) for (const q of s.questions.slice(s.index)) {
+    s.results.push({id:q.id,subject:q.subject,question:q.question,answer:q.answer,selected:'Sem resposta',correct:false});
+  }
+  const correct = s.results.filter(r => r.correct).length, total = s.results.length;
+  state.advancedAttempts.push({year:Number(state.year),date:localDate(),mode:s.mode,results:s.results,correct,total});
+  persist(); advancedSession=null;
+  dialog(timedOut ? 'Tempo terminado' : 'Resultado do treino',
+    '<div class="studio-banner"><div><div class="eyebrow">Classificação</div><h2>' + Math.round(correct/total*100) + '%</h2><p>' + correct + ' de ' + total + ' respostas corretas.</p></div></div>' +
+    '<h3 style="margin-top:17px">Correção</h3>' + s.results.map(r => '<div class="preview-card"><b>' + (r.correct ? '✓ ' : '× ') + escapeText(r.question) +
+      '</b><p class="small muted">A tua resposta · ' + escapeText(r.selected) + '</p><p>Resposta · ' + escapeText(r.answer) + '</p></div>').join('') +
+    '<button class="primary" data-close>Fechar</button>');
+}
+function advancedReport() {
+  if (!state.premiumPreview) { notify('Ativa a prévia Premium para experimentar.'); return; }
+  const rows = masteryRows(), attempts = advancedHistory();
+  dialog('Mapa de domínio', rows.length ?
+    '<p class="muted">' + attempts.length + ' testes e treinos neste ano.</p>' + rows.map(r => {
+      const pct = Math.round(r.correct/r.total*100);
+      return '<div class="preview-card"><div class="section-title"><b>' + escapeText(subjectName(r.subject)) + '</b><span>' + pct + '%</span></div>' +
+        '<div class="progress"><i style="width:' + pct + '%"></i></div><p class="small muted">' + r.correct + '/' + r.total + ' corretas</p>' +
+        [...new Map(r.misses.map(m => [m.id,m])).values()].map(m => '<p class="small">• ' + escapeText(m.question) + '</p>').join('') + '</div>';
+    }).join('') : '<p class="muted">Faz um exame ou treino Premium para criar o primeiro mapa.</p>');
+}
+function makeRecoveryPlan() {
+  if (!state.premiumPreview) { notify('Ativa a prévia Premium para experimentar.'); return; }
+  const weak = masteryRows(), pool = advancedPool();
+  const wrong = new Set(weak.flatMap(r => r.misses.map(m => m.id)));
+  const ordered = shuffleStudy(pool).sort((a,b) => Number(wrong.has(b.id))-Number(wrong.has(a.id)));
+  if (!ordered.length) return;
+  const days = Array.from({length:7},(_,i) => ({
+    date:localDate(i),lessons:ordered.slice((i*3)%ordered.length,(i*3)%ordered.length+3).map(q => ({id:q.id,title:q.title})),done:false
+  }));
+  const plan = {id:studyId(),year:Number(state.year),days};
+  state.focusPlans.push(plan); persist(); openRecoveryPlan(plan.id);
+}
+function openRecoveryPlan(id) {
+  const p = state.focusPlans.find(x => x.id === id); if (!p) return;
+  dialog('Plano de recuperação','<p class="muted">Sete sessões com prioridade para perguntas em que erraste.</p>' +
+    p.days.map((d,i) => '<div class="preview-card"><label class="list-row"><input type="checkbox" data-recovery-check="' + id + ':' + i + '" ' +
+      (d.done ? 'checked' : '') + '><b>' + escapeText(d.date) + '</b></label>' +
+      d.lessons.map(l => '<div class="list-row"><span>' + escapeText(l.title) + '</span><button class="link-btn" data-lesson="' + l.id + '">Abrir</button></div>').join('') + '</div>').join('') +
+    '<button class="ghost" data-recovery-delete="' + id + '">Apagar plano</button>');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.period) { state.premiumPeriod = d.period; persist(); render(); }
+  else if (d.premiumToggle !== undefined) { state.premiumPreview = !state.premiumPreview; persist(); render(); notify(state.premiumPreview ? 'Prévia Premium ativa.' : 'Prévia desativada.'); }
+  else if (d.advancedSetup) advancedSetup(d.advancedSetup);
+  else if (d.advancedNext !== undefined) nextAdvanced();
+  else if (d.advancedReport !== undefined) advancedReport();
+  else if (d.advancedPlan !== undefined) makeRecoveryPlan();
+  else if (d.recoveryOpen) openRecoveryPlan(d.recoveryOpen);
+  else if (d.recoveryDelete) { state.focusPlans = state.focusPlans.filter(p => p.id !== d.recoveryDelete); persist(); $('dialog').close(); render(); }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'advancedForm') return;
+  e.preventDefault(); const f = new FormData(e.target);
+  startAdvanced(String(f.get('mode')),String(f.get('subject')),Number(f.get('count')),Number(f.get('minutes') || 0));
+});
+document.addEventListener('change', e => {
+  if (!e.target.dataset.recoveryCheck) return;
+  const [id,index] = e.target.dataset.recoveryCheck.split(':');
+  const day = state.focusPlans.find(p => p.id === id)?.days[Number(index)];
+  if (day) { day.done = e.target.checked; persist(); }
+});
+document.getElementById('dialog').addEventListener('close', () => { clearAdvancedTimer(); advancedSession = null; });
+
+</script>
+<script>
+// Aulas originais de apoio ao ensino em Portugal. As ligações oficiais permitem consultar os referenciais.
+const nationalCore = {
+  mat: [
+    ['Decompor até 20|Um número pode ser representado pela soma de parcelas. Procurar dez ajuda a calcular mentalmente.|8 + 5 = 8 + 2 + 3 = 13.|Quanto é 9 + 4 usando dez?|13',
+     'Comparar quantidades|A reta numérica ajuda a comparar números. Um número à direita é maior.|Na reta, 12 fica à direita de 8.|Qual é maior, 14 ou 11?|14'],
+    ['Multiplicação em grupos|A multiplicação representa grupos com a mesma quantidade.|4 grupos de 3 correspondem a 4 × 3 = 12.|Quanto é 5 × 4?|20',
+     'Repartir igualmente|A divisão pode repartir uma quantidade por grupos iguais.|12 lápis por 3 caixas dão 4 lápis por caixa.|15 objetos por 5 grupos dão quantos por grupo?|3'],
+    ['Valor posicional|O valor de um algarismo depende da posição que ocupa no número.|Em 352, o 5 representa 50 unidades.|Quanto vale o 7 em 274?|70',
+     'Frações de uma quantidade|Para encontrar um terço de uma quantidade, divide-a em três partes iguais.|Um terço de 12 é 12 ÷ 3 = 4.|Quanto é um quarto de 20?|5'],
+    ['Áreas e perímetros|O perímetro mede o contorno. A área mede a superfície ocupada.|Um retângulo de 3 cm por 4 cm tem perímetro 14 cm e área 12 cm².|Qual é a área de um quadrado de lado 5 cm?|25 cm²',
+     'Números decimais|As décimas e centésimas representam partes da unidade.|2,35 equivale a 2 unidades, 3 décimas e 5 centésimas.|Quanto é 1,2 + 0,35?|1,55'],
+    ['Frações equivalentes|Frações equivalentes representam a mesma quantidade. Multiplica numerador e denominador pelo mesmo número não nulo.|1/2 = 2/4 porque ambos os termos foram multiplicados por 2.|Qual é a fração equivalente a 1/3 com denominador 12?|4/12',
+     'Volume de um paralelepípedo|O volume de um paralelepípedo retângulo é o produto das três dimensões.|Uma caixa de 2 × 3 × 4 cm tem volume 24 cm³.|Qual é o volume de uma caixa de 2 × 2 × 5 cm?|20 cm³'],
+    ['Razões e proporções|Uma razão compara duas quantidades. Numa proporção, duas razões são iguais.|Se 2 litros custam 6 €, 5 litros custam 15 € ao mesmo preço por litro.|Se 3 cadernos custam 9 €, quanto custam 7?|21 €',
+     'Média aritmética|A média é a soma dos valores dividida pela quantidade de valores.|A média de 4, 6 e 8 é 18 ÷ 3 = 6.|Qual é a média de 3, 5 e 10?|6'],
+    ['Equações lineares|Uma equação mantém a igualdade quando se faz a mesma operação nos dois membros.|3x + 2 = 14 implica 3x = 12 e x = 4.|Resolve 2x + 5 = 13.|x = 4',
+     'Números negativos|Os números negativos representam valores inferiores a zero. Na reta, ficam à esquerda de zero.|−4 + 7 = 3.|Quanto é −6 + 9?|3'],
+    ['Teorema de Pitágoras|Num triângulo retângulo, o quadrado da hipotenusa é a soma dos quadrados dos catetos.|Catetos 6 e 8 dão hipotenusa √100 = 10.|Qual é a hipotenusa com catetos 5 e 12?|13',
+     'Função afim|Em f(x) = ax + b, a é o declive e b é a ordenada na origem.|Se f(x) = 3x − 2, então f(2) = 4.|Quanto vale f(4) se f(x) = 2x + 3?|11'],
+    ['Equações quadráticas|Uma equação ax² + bx + c = 0 pode ter duas, uma ou nenhuma solução real.|x² − 5x + 6 = (x − 2)(x − 3), logo x = 2 ou x = 3.|Quais são as soluções de x² − 4 = 0?|−2 e 2',
+     'Probabilidade simples|Em resultados equiprováveis, a probabilidade é a razão entre casos favoráveis e possíveis.|Num dado equilibrado, sair par tem probabilidade 3/6 = 1/2.|Qual é a probabilidade de sair 6 num dado equilibrado?|1/6'],
+    ['Trigonometria no triângulo|Num triângulo retângulo, o seno de um ângulo agudo é o cateto oposto dividido pela hipotenusa.|Se o cateto oposto mede 3 e a hipotenusa 5, o seno é 3/5.|Qual é o seno se o cateto oposto mede 4 e a hipotenusa 5?|4/5',
+     'Funções e domínio|O domínio é o conjunto dos valores de entrada para os quais a função está definida.|Para f(x) = 1/x, x não pode ser zero.|Qual é o domínio real de f(x) = 1/(x − 2)?|Reais exceto 2'],
+    ['Derivadas de polinómios|A derivada descreve a taxa de variação instantânea. A derivada de x elevado a n é n vezes x elevado a n − 1.|Se f(x) = x³ + 2x, então f′(x) = 3x² + 2.|Qual é a derivada de 4x²?|8x',
+     'Limites por substituição|Para uma função polinomial, o limite num ponto obtém-se por substituição direta.|O limite de x² + 1 quando x tende a 2 é 5.|Qual é o limite de 3x + 2 quando x tende a 1?|5'],
+    ['Estatística e dispersão|A amplitude é a diferença entre o maior e o menor valor. A variância considera os desvios face à média.|Nos dados 2, 4 e 7, a amplitude é 7 − 2 = 5.|Qual é a amplitude de 1, 6 e 9?|8',
+     'Probabilidade condicionada|A probabilidade de A sabendo que B ocorreu é a probabilidade da interseção dividida pela probabilidade de B, se esta for positiva.|Se P(A e B) = 0,2 e P(B) = 0,5, a probabilidade condicionada é 0,4.|Se P(A e B) = 0,1 e P(B) = 0,5, qual é a probabilidade de A sabendo que B ocorreu?|0,2']
+  ],
+  pt: [
+    ['Construir uma frase|Uma frase escrita pode começar por maiúscula e terminar com pontuação adequada.|A frase Onde está o livro? termina com ponto de interrogação.|Que sinal termina uma pergunta?|Ponto de interrogação',
+     'Separar sílabas|Uma sílaba é uma unidade de som de uma palavra.|A palavra menina divide-se em me-ni-na.|Quantas sílabas tem sapato?|Três'],
+    ['Nome e adjetivo|O nome identifica seres, objetos ou ideias. O adjetivo pode atribuir uma característica.|Em casa pequena, casa é nome e pequena é adjetivo.|Qual é o adjetivo em livro novo?|Novo',
+     'Pontuação em diálogo|O travessão pode introduzir a fala de uma personagem numa narrativa.|Em — Bom dia! o travessão assinala uma fala.|Que sinal pode introduzir a fala numa narrativa?|Travessão'],
+    ['Famílias de palavras|Palavras da mesma família partilham uma base e uma relação de significado.|Flor, florista e florir pertencem à mesma família.|Florista pertence à família de flor?|Sim',
+     'Verbos no passado|O pretérito perfeito apresenta frequentemente uma ação concluída.|Ontem li um livro. Li está no pretérito perfeito.|Qual é a forma verbal em Ontem estudámos?|Estudámos'],
+    ['Discurso direto|O discurso direto apresenta as palavras de uma personagem. Pode usar dois pontos e travessão.|A Ana disse — Vou ler. A fala é Vou ler.|Qual é a fala em O Rui disse — Estou pronto?|Estou pronto',
+     'Ideia principal|A ideia principal sintetiza a informação central de um texto. Os pormenores ajudam a explicá-la.|Num texto sobre poupar água, as sugestões são pormenores da ideia central.|O que sintetiza a informação central de um texto?|A ideia principal'],
+    ['Classes de palavras|O nome pode designar uma entidade. O adjetivo pode caracterizá-la e o verbo exprime ação ou estado.|Em O gato dorme, gato é nome e dorme é verbo.|Qual é a classe de palavra em rapidamente?|Advérbio',
+     'Resumo de um texto|Um resumo conserva as ideias essenciais com palavras próprias e reduz exemplos secundários.|De três parágrafos sobre reciclagem, seleciona a ideia principal de cada um.|O resumo deve manter todos os exemplos?|Não'],
+    ['Sujeito e predicado|O sujeito é o constituinte sobre o qual se declara algo. O predicado inclui o verbo e os elementos que o acompanham.|Em Os alunos chegaram cedo, o sujeito é Os alunos.|Qual é o predicado de A Marta leu o livro?|Leu o livro',
+     'Conectores textuais|Os conectores estabelecem relações entre ideias. Porque pode introduzir causa e portanto pode introduzir conclusão.|Estudei, portanto estou preparado. Portanto introduz conclusão.|Que relação pode indicar porque?|Causa'],
+    ['Complemento direto|O complemento direto pode frequentemente ser substituído por o, a, os ou as.|Em A Rita comprou o livro, o livro pode ser substituído por o.|Qual é o complemento direto em Li a carta?|A carta',
+     'Comparação e metáfora|A comparação explicita uma semelhança. A metáfora associa duas realidades sem uma comparação explícita.|Rápido como o vento é comparação. Ele é um raio pode ser metáfora.|Em branco como a neve há comparação ou metáfora?|Comparação'],
+    ['Oração subordinada|Uma oração subordinada depende sintaticamente de outra. Pode desempenhar diferentes funções.|Em Espero que venhas, que venhas depende de espero.|Qual é a oração subordinada em Espero que venhas?|Que venhas',
+     'Tese e argumentos|A tese é a posição defendida. Os argumentos apresentam razões que a sustentam.|Defender bibliotecas com o argumento de que facilitam o acesso à leitura é uma estrutura argumentativa.|Que elemento apresenta a posição defendida?|A tese'],
+    ['Modalidade e intenção|A modalidade exprime a atitude do locutor perante o conteúdo. Talvez pode marcar possibilidade.|Talvez chova apresenta a chuva como possibilidade.|Que valor exprime talvez?|Possibilidade',
+     'Coesão referencial|A coesão referencial liga expressões que remetem para a mesma entidade.|A Ana chegou. Ela sentou-se. Ela retoma A Ana.|A que se refere Ela no exemplo?|A Ana'],
+    ['Recursos expressivos|A metáfora cria uma associação implícita entre realidades. A personificação atribui características humanas a seres não humanos.|A cidade acordou pode personificar a cidade.|Que recurso atribui características humanas a objetos?|Personificação',
+     'Estrutura argumentativa|Uma introdução apresenta a questão e a tese. O desenvolvimento sustenta a posição e a conclusão retoma-a.|Um texto sobre leitura pode defender um hábito e apresentar duas razões.|Onde se desenvolvem os argumentos?|No desenvolvimento'],
+    ['Leitura crítica|Comparar perspetivas exige identificar a tese, as evidências e os pressupostos de cada texto.|Dois autores podem defender medidas diferentes com base em dados distintos.|O que deves identificar para comparar argumentos?|Teses e evidências',
+     'Intertextualidade|A intertextualidade é a relação entre textos através de referências ou transformações.|Um poema que evoca uma história anterior estabelece uma relação intertextual.|O que relaciona uma alusão literária?|Dois ou mais textos'],
+     ['Intertextualidade|A intertextualidade é a relação entre textos através de referências ou transformações.|Um poema que evoca uma história anterior estabelece uma relação intertextual.|O que relaciona uma alusão literária?|Dois ou mais textos']
+  ]
+};
+function nationalCoreLessons(year) {
+  return Object.entries(nationalCore).flatMap(([subject,years]) => (years[year-1] || []).map((row,i) => {
+    const [title,explanation,example,question,answer] = row.split('|');
+    return {id:'pt-extra-' + year + '-' + subject + '-' + i,year,subject,title,explanation,example,question,answer};
+  }));
+}
+const previousNationalLessons = getLessons;
+getLessons = function(year, track = 'Todas') {
+  const base = previousNationalLessons(year,track);
+  return [...base,...nationalCoreLessons(Number(year)).filter(l => l.subject !== 'mat' || Number(year) < 10),...nationalSubjectLessons(Number(year),track)];
+};
+const nationalTopics = {
+  meio:[
+    'Corpo humano|Os sentidos ajudam a conhecer o meio. Os olhos permitem ver e os ouvidos permitem ouvir.|Ao identificar uma campainha pelo som usamos a audição.|Que sentido usamos para ouvir?|Audição',
+    'Plantas|As plantas precisam de água, luz e nutrientes para crescer.|Uma planta junto à luz pode orientar o crescimento para ela.|De que precisa uma planta para fazer fotossíntese?|Luz, água e dióxido de carbono',
+    'Pontos cardeais|Os pontos cardeais são norte, sul, este e oeste.|Numa bússola, o norte e o sul são direções opostas.|Qual é o ponto oposto a este?|Oeste',
+    'Ciclo da água|A água circula entre a superfície e a atmosfera por evaporação, condensação e precipitação.|O vapor que arrefece pode formar gotículas numa nuvem.|Como se chama a passagem de vapor a líquido?|Condensação'
+  ],
+  cn:[
+    'Ecossistemas|Uma comunidade reúne populações de espécies diferentes num local.|Num lago, algas e peixes pertencem a populações diferentes.|O que reúne uma população?|Indivíduos da mesma espécie',
+    'Digestão|A digestão transforma alimentos em substâncias que o organismo pode absorver.|A absorção de muitos nutrientes ocorre no intestino delgado.|Onde se absorve a maior parte dos nutrientes?|Intestino delgado',
+    'Células e tecidos|As células são unidades básicas dos seres vivos. Células semelhantes podem organizar-se em tecidos.|O tecido muscular contém células especializadas na contração.|O que pode formar um conjunto organizado de células semelhantes?|Um tecido',
+    'Sistema cardiovascular|O coração impulsiona o sangue pelos vasos. A circulação transporta substâncias pelo organismo.|As artérias transportam sangue para fora do coração.|Que órgão impulsiona o sangue?|Coração',
+    'Genética|Os genes são segmentos de ADN associados à informação hereditária.|Um alelo é uma versão de um gene.|O que é um alelo?|Uma versão de um gene'
+  ],
+  fis:[
+    'Movimento e referencial|Um corpo move-se quando a sua posição varia em relação a um referencial.|Um passageiro sentado está em repouso face ao autocarro e em movimento face à estrada.|O movimento depende do referencial?|Sim',
+    'Forças|Uma força pode alterar a velocidade ou deformar um corpo. Mede-se em newtons.|Uma força resultante nula é compatível com movimento retilíneo uniforme.|Qual é a unidade SI de força?|Newton',
+    'Reações químicas|Numa reação, os átomos dos reagentes reorganizam-se para formar produtos.|Num sistema fechado, a massa total conserva-se.|Como se chamam as substâncias iniciais?|Reagentes'
+  ],
+  hg:[
+    'Território português|Portugal continental situa-se na Península Ibérica. Os Açores e a Madeira são arquipélagos atlânticos.|Espanha é o único país com fronteira terrestre com Portugal.|Que país faz fronteira terrestre com Portugal?|Espanha',
+    'Fontes históricas|Uma fonte histórica é um vestígio usado para estudar o passado.|Uma carta antiga pode ajudar a conhecer a vida de uma época.|Uma moeda antiga pode ser uma fonte histórica?|Sim',
+    'Formação de Portugal|A formação do reino português ocorreu no século XII, num processo político e militar gradual.|Afonso Henriques foi o primeiro rei de Portugal.|Em que século se formou o reino português?|Século XII'
+  ],
+  hist:[
+    'Fontes e interpretação|O historiador compara fontes e considera o contexto em que foram produzidas.|Duas cartas sobre o mesmo acontecimento podem apresentar perspetivas diferentes.|Porque se comparam fontes?|Para avaliar perspetivas e evidências',
+    'Industrialização|A industrialização aumentou a produção mecanizada e transformou o trabalho e as cidades.|As máquinas a vapor tiveram um papel importante na indústria britânica.|Que mudança caracterizou a produção industrial?|A mecanização'
+  ],
+  geo:[
+    'Escala cartográfica|A escala relaciona distâncias no mapa e distâncias reais.|À escala 1:100 000, 1 cm representa 1 km.|À escala 1:100 000, quanto representam 3 cm?|3 km',
+    'Densidade populacional|A densidade populacional divide a população pela área do território.|1000 habitantes em 10 km² correspondem a 100 habitantes por km².|Qual é a densidade de 600 habitantes em 3 km²?|200 habitantes por km²'
+  ],
+  fqa:[
+    'Quantidade de matéria|A mole é a unidade SI de quantidade de matéria.|Uma mole contém cerca de 6,022 × 10²³ entidades elementares.|Qual é a unidade SI de quantidade de matéria?|Mole',
+    'Velocidade média|A velocidade média relaciona deslocamento e intervalo de tempo.|Um deslocamento de 20 m em 4 s corresponde a 5 m/s.|Qual é a velocidade média para 30 m em 6 s?|5 m/s'
+  ],
+  bg:[
+    'Membrana plasmática|A membrana delimita a célula e regula as trocas com o meio.|A difusão pode transportar partículas segundo o gradiente de concentração.|O que regula a membrana plasmática?|As trocas entre célula e meio',
+    'Tectónica de placas|A litosfera está dividida em placas que se deslocam lentamente.|Num limite divergente, as placas afastam-se.|O que acontece num limite divergente?|As placas afastam-se'
+  ],
+  ma:[
+    'Domínio de uma função|O domínio reúne os valores admissíveis da variável independente.|Em f(x) = 1/(x − 2), o denominador não pode ser zero.|Que valor fica excluído do domínio de 1/(x − 2)?|2',
+    'Derivada de um polinómio|A derivada mede uma taxa de variação instantânea. A derivada de x elevado a n é n vezes x elevado a n − 1.|A derivada de x³ + 2x é 3x² + 2.|Qual é a derivada de 3x²?|6x'
+  ],
+  matb:[
+    'Coordenadas no plano|Um ponto no plano cartesiano é identificado por um par ordenado.|O ponto (2,3) tem abcissa 2 e ordenada 3.|Qual é a ordenada de (4,7)?|7',
+    'Estatística|A média aritmética soma os valores e divide pelo número de observações.|A média de 2, 4 e 6 é 4.|Qual é a média de 3, 6 e 9?|6'
+  ],
+  mats:[
+    'Mediana|A mediana é o valor central dos dados ordenados quando há um número ímpar de observações.|Nos dados 1, 4 e 9, a mediana é 4.|Qual é a mediana de 2, 5 e 8?|5',
+    'Probabilidade|Em resultados equiprováveis, a probabilidade é a razão entre casos favoráveis e possíveis.|Num dado equilibrado, sair 1 tem probabilidade 1/6.|Qual é a probabilidade de sair par num dado equilibrado?|1/2'
+  ],
+  fil:[
+    'Validade de um argumento|Um argumento é válido se a conclusão se seguir logicamente das premissas.|Todos os mamíferos são animais. O cão é mamífero. Logo, o cão é animal.|O que são premissas?|Proposições que sustentam a conclusão',
+    'Problema filosófico|Um problema filosófico pede análise de conceitos e justificação de respostas.|Perguntar o que é conhecimento exige esclarecer o conceito e avaliar razões.|Uma opinião sem justificação é um argumento completo?|Não'
+  ],
+  econ:[
+    'Custo de oportunidade|O custo de oportunidade é o valor da melhor alternativa a que se renuncia.|Se escolhes estudar em vez de ir ao cinema, abdicas da alternativa cinema.|O que representa o custo de oportunidade?|O valor da melhor alternativa sacrificada',
+    'Equilíbrio de mercado|Num modelo simples, o equilíbrio ocorre quando a quantidade oferecida iguala a procurada.|Se oferta e procura são ambas 100 unidades, há equilíbrio nesse modelo.|Que quantidades se igualam no equilíbrio?|Oferta e procura'
+  ],
+  ha:[
+    'Cidadania em Atenas|A democracia ateniense clássica permitia participação direta a parte da população, com exclusões importantes.|Mulheres, escravos e estrangeiros residentes não eram cidadãos políticos.|A cidadania ateniense abrangia toda a população?|Não',
+    'Liberalismo|O liberalismo político valorizou limites ao poder e direitos individuais.|Uma constituição pode estabelecer limites ao exercício do poder.|Que documento pode limitar o poder político?|Uma constituição'
+  ]
+};
+function nationalSubjectLessons(year,track) {
+  const allowed = year < 10 || track === 'Todas' ? null : tracks[track];
+  return yearSubjects[year].split(' ').filter(id => nationalTopics[id] && (!allowed || allowed.includes(id))).flatMap(id =>
+    nationalTopics[id].map((row,i) => {
+      const [title,explanation,example,question,answer] = row.split('|');
+      return {id:'pt-topic-' + year + '-' + id + '-' + i,year,subject:id,title,explanation,example,question,answer};
+    }).slice(year < 10 ? Math.min(Math.max(0,year-5),Math.max(0,nationalTopics[id].length-2)) : 0,
+      year < 10 ? Math.min(Math.max(0,year-5),Math.max(0,nationalTopics[id].length-2))+2 : 2));
+}
+function nationalPage() {
+  const list = lessons(), ids = subjects(), done = list.filter(l => state.completed.includes(l.id)).length;
+  const year = Number(state.year), stage = year <= 4 ? '1.º ciclo' : year <= 6 ? '2.º ciclo' : year <= 9 ? '3.º ciclo' : 'Ensino secundário';
+  const guidance = [4,6].includes(year) ? 'Consulta no IAVE as provas de monitorização da aprendizagem e a informação do ano letivo.' :
+    year === 9 ? 'Consulta as informações e provas finais do ensino básico no IAVE.' :
+    year >= 11 ? 'Consulta as informações dos exames finais nacionais das disciplinas aplicáveis ao teu percurso.' :
+    'Consolida as bases do teu ano e acompanha os referenciais curriculares da DGE.';
+  const diagnostics = advancedHistory().filter(a => a.mode === 'diagnostic');
+  return '<div class="national-banner"><div class="eyebrow">Portugal · ' + stage + '</div><h1>Centro Nacional de Estudo</h1>' +
+    '<p>Aulas, diagnóstico e preparação escolar do 1.º ao 12.º ano.</p>' +
+    '<button class="primary" data-national-diagnostic>Fazer diagnóstico →</button></div>' +
+    '<div class="stats">' + stat('▤',ids.length,'Disciplinas neste ano') + stat('✓',done + '/' + list.length,'Aulas concluídas') +
+    stat('◎',diagnostics.length,'Diagnósticos realizados') + '</div>' +
+    '<section class="section"><div class="section-title"><div><h2>O teu percurso nacional</h2><p>' + year + '.º ano · ' + stage + '</p></div>' +
+    '<button class="link-btn" data-go="catalogo">Abrir catálogo →</button></div><div class="national-subjects">' +
+    ids.map(id => '<button class="national-subject" data-subject="' + id + '"><span><b>' + escapeText(subjectName(id)) +
+      '</b><small>' + list.filter(l => l.subject === id).length + ' aulas</small></span><span>' + progressFor(id) + '% →</span></button>').join('') + '</div></section>' +
+    '<section class="section split"><article class="card"><div class="eyebrow">Avaliação externa</div><h2>Preparar provas e exames</h2>' +
+    '<p class="muted">' + guidance + '</p><button class="secondary" data-go="studio">Abrir Estúdio</button></article>' +
+    '<article class="card"><div class="eyebrow">Fontes oficiais</div><h2>Referenciais nacionais</h2>' +
+    '<div class="official-links"><a href="https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico" target="_blank" rel="noopener">DGE · Ensino básico ↗</a>' +
+    '<a href="https://www.dge.mec.pt/aprendizagens-essenciais-ensino-secundario" target="_blank" rel="noopener">DGE · Ensino secundário ↗</a>' +
+    '<a href="https://iave.pt/provas-e-exames/" target="_blank" rel="noopener">IAVE · Provas e exames ↗</a>' +
+    '<a href="https://iave.pt/provas-e-exames/calendario/" target="_blank" rel="noopener">IAVE · Calendário oficial ↗</a></div></article></section>' +
+    '<div class="notice">As aulas são materiais de apoio originais. A seleção de temas é indicativa e deve ser complementada pelos documentos oficiais.</div>' +
+    '<a class="link-btn" href="sobre.html">Conhecer a StudyPro ↗</a>';
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-national-diagnostic]')) return;
+  dialog('Diagnóstico do ano','<form id="nationalDiagnostic"><p class="muted">Responde a perguntas de escolha múltipla para identificar temas a rever.</p>' +
+    '<div class="field"><label for="nationalSubject">Disciplina</label><select id="nationalSubject" name="subject">' +
+    '<option value="all">Todas as disciplinas</option>' + subjects().map(id => '<option value="' + id + '">' + escapeText(subjectName(id)) + '</option>').join('') +
+    '</select></div><div class="field"><label for="nationalCount">Número de perguntas</label><input id="nationalCount" type="number" name="count" min="1" max="30" value="10" required></div>' +
+    '<button class="primary">Iniciar diagnóstico</button></form>');
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'nationalDiagnostic') return;
+  e.preventDefault(); const f = new FormData(e.target);
+  startAdvanced('diagnostic',String(f.get('subject')),Number(f.get('count')),0);
+});
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const defaults = {year:7, track:'Todas', completed:[], saved:[], reviewed:[], tasks:[], customSubjects:[], customLessons:[], sources:[], reviewSchedule:{}, plans:[], attempts:[], advancedAttempts:[], premiumPreview:false, focusPlans:[], dark:false};
+function readState() {
+  try { return {...defaults, ...JSON.parse(localStorage.getItem('studypro-v2') || '{}')}; }
+  catch { return {...defaults}; }
+}
+let state = readState();
+let page = 'inicio', subjectFilter = 'all', search = '', cardIndex = 0, revealed = false, quizIndex = 0;
+const navItems = [
+  ['inicio','Início','home'],['catalogo','Disciplinas','book'],['cartoes','Cartões','cards'],
+  ['national','Centro Nacional','book'],['studio','Estúdio','cards'],['tutor','Tutor','book'],['recursos','Recursos','book'],['plano','Planeador','calendar'],['progresso','Progresso','chart'],['premium','Premium','star']
+];
+const paths = {
+  home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
+  book:'<path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2z"/><path d="M12 7v14"/>',
+  cards:'<rect x="6" y="5" width="15" height="14" rx="3"/><path d="M3 15V5a3 3 0 0 1 3-3M10 10h7M10 14h5"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+  chart:'<path d="M4 20h17M7 16v-5m5 5V6m5 10V9"/>',
+  star:'<path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/>'
+};
+function icon(name) { return '<span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + paths[name] + '</svg></span>'; }
+function persist() {
+  try { localStorage.setItem('studypro-v2', JSON.stringify(state)); }
+  catch { notify('Não foi possível guardar neste navegador.'); }
+}
+let toastTimer;
+function notify(message) {
+  $('toast').textContent = message;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2600);
+}
+function registerSubjects() {
+  for (const s of state.customSubjects || []) subjectDefinitions[s.id] = [s.name, 'Personalizada'];
+}
+registerSubjects();
+function allLessons(year, track = 'Todas') {
+  return [...getLessons(year, track), ...(state.customLessons || []).filter(l => Number(l.year) === Number(year))];
+}
+function lessons() { return allLessons(Number(state.year), state.track); }
+function subjectName(id) { return subjectDefinitions[id]?.[0] || 'Geral'; }
+function subjects() { return [...new Set(lessons().map(l => l.subject))]; }
+function progressFor(id) {
+  const list = lessons().filter(l => l.subject === id);
+  return list.length ? Math.round(list.filter(l => state.completed.includes(l.id)).length / list.length * 100) : 0;
+}
+function renderNav() {
+  const item = ([key,label,symbol]) => '<button class="nav-item ' + (page === key ? 'active' : '') + '" data-go="' + key + '">' + icon(symbol) + '<span>' + label + '</span></button>';
+  $('navigation').innerHTML = navItems.map(item).join('');
+  $('mobileNav').innerHTML = navItems.filter(n => ['inicio','catalogo','cartoes'].includes(n[0])).map(item).join('') +
+    '<button class="nav-item" data-more>' + icon('star') + '<span>Mais</span></button>';
+  $('pageName').textContent = navItems.find(n => n[0] === page)?.[1] || 'Início';
+  document.body.classList.toggle('dark', !!state.dark);
+  $('yearSelect').value = String(state.year);
+  $('trackButton').hidden = Number(state.year) < 10;
+  $('sideYear').innerHTML = trackSelect();
+}
+function trackSelect() {
+  if (Number(state.year) < 10) return '<span style="font-weight:750">' + state.year + '.º ano</span>';
+  return '<select id="trackSelect" aria-label="Percurso">' + Object.keys(tracks).map(t => '<option ' + (t === state.track ? 'selected' : '') + '>' + escapeText(t) + '</option>').join('') + '</select>';
+}
+function go(next, options = {}) {
+  if (!navItems.some(n => n[0] === next)) next = 'inicio';
+  page = next;
+  if (!options.keepFilter) { subjectFilter = 'all'; search = ''; }
+  cardIndex = 0; revealed = false; quizIndex = 0;
+  history.replaceState(null, '', '#' + next);
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function head(kicker, title, description) {
+  return '<div class="page-head"><div class="eyebrow">' + kicker + '</div><h1>' + title + '</h1><p>' + description + '</p></div>';
+}
+function stat(symbol, value, label) {
+  return '<div class="stat"><span class="stat-symbol">' + symbol + '</span><div><strong>' + value + '</strong><span>' + label + '</span></div></div>';
+}
+const tones = [['#385be5','#e9edff'],['#087b68','#dff5ee'],['#a15b27','#fff0df'],['#7751bd','#f0e9ff'],['#a03f65','#ffe7f1']];
+function subjectCard(id) {
+  const name = subjectName(id), area = subjectDefinitions[id]?.[1] || 'Geral', tone = tones[Math.max(0,Object.keys(subjectDefinitions).indexOf(id)) % tones.length];
+  const list = lessons().filter(l => l.subject === id), pct = progressFor(id);
+  return '<article class="subject-card" style="--tone:' + tone[0] + ';--tint:' + tone[1] + '">' +
+    '<div class="subject-top"><span class="subject-symbol">' + escapeText(name.slice(0,2).toUpperCase()) + '</span><span class="tag">' + area + '</span></div>' +
+    '<h3>' + escapeText(name) + '</h3><p>' + list.length + ' ' + (list.length === 1 ? 'aula disponível' : 'aulas disponíveis') + '</p>' +
+    '<div class="progress"><i style="width:' + pct + '%;background:' + tone[0] + '"></i></div><p>' + pct + '% concluído</p>' +
+    '<button class="link-btn" data-subject="' + id + '">Ver aulas →</button></article>';
+}
+function lessonCard(l) {
+  const done = state.completed.includes(l.id), saved = state.saved.includes(l.id);
+  return '<article class="lesson-card"><div class="subject-top" style="width:100%"><span class="tag">' + escapeText(subjectName(l.subject)) + '</span>' +
+    '<button class="link-btn" data-save="' + l.id + '" aria-label="Guardar aula">' + (saved ? '★' : '☆') + '</button></div>' +
+    '<h3>' + escapeText(l.title) + '</h3><p>' + escapeText(l.explanation.slice(0,115)) + '…</p>' +
+    '<span class="tag ' + (done ? 'mint' : '') + '">' + (done ? 'Concluída' : 'Aula de estudo') + '</span>' +
+    '<button class="link-btn" data-lesson="' + l.id + '">Abrir aula →</button></article>';
+}
+function home() {
+  const list = lessons(), done = list.filter(l => state.completed.includes(l.id)).length;
+  const pct = list.length ? Math.round(done / list.length * 100) : 0;
+  const recent = [...list].sort((a,b) => Number(state.completed.includes(a.id)) - Number(state.completed.includes(b.id))).slice(0,3);
+  return '<section class="hero"><div class="hero-copy"><div class="eyebrow">O teu espaço de estudo</div>' +
+    '<h1>Aprende ao teu ritmo.</h1><p>Explora as disciplinas do ' + state.year + '.º ano, estuda com aulas e consolida com cartões.</p>' +
+    '<div class="hero-actions"><button class="primary" data-go="catalogo">Explorar disciplinas →</button><button class="hero-secondary" data-go="studio">Abrir estúdio</button></div></div>' +
+    '<div class="hero-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-orbit two"></div><div class="art-book"></div><div class="art-book second"></div><span class="art-star">✦</span></div></section>' +
+    '<div class="stats">' + stat('▤',subjects().length,'Disciplinas') + stat('✓',done + '/' + list.length,'Aulas concluídas') + stat('◔',pct + '%','Progresso no ano') + '</div>' +
+    '<section class="section"><div class="section-title"><div><h2>Continua a estudar</h2><p>Aulas do teu ano de escolaridade</p></div><button class="link-btn" data-go="catalogo">Ver catálogo →</button></div>' +
+    '<div class="lesson-grid">' + recent.map(lessonCard).join('') + '</div></section>' +
+    '<section class="section"><div class="section-title"><div><h2>As tuas disciplinas</h2><p>Escolhe uma área para começar</p></div></div>' +
+    '<div class="subject-grid">' + subjects().slice(0,6).map(subjectCard).join('') + '</div></section>';
+}
+function catalog() {
+  const list = lessons();
+  return head('Biblioteca de aprendizagem','Disciplinas do ' + state.year + '.º ano','Escolhe uma disciplina ou pesquisa uma aula.') +
+    '<button class="secondary" data-custom-lesson>＋ Adicionar aula ou disciplina</button>' +
+    '<div class="toolbar"><input id="catalogSearch" placeholder="Pesquisar disciplinas e aulas…" value="' + escapeText(search) + '">' +
+    '<select id="subjectSelect" aria-label="Filtrar disciplina"><option value="all">Todas as disciplinas</option>' +
+    subjects().map(id => '<option value="' + id + '" ' + (subjectFilter === id ? 'selected' : '') + '>' + escapeText(subjectName(id)) + '</option>').join('') + '</select></div>' +
+    '<div id="catalogResults">' + catalogResults(list) + '</div>';
+}
+function catalogResults(list = lessons()) {
+  const q = search.trim().toLocaleLowerCase('pt-PT');
+  if (subjectFilter === 'all' && !q) return '<div class="subject-grid">' + subjects().map(subjectCard).join('') + '</div>';
+  const filtered = list.filter(l => (subjectFilter === 'all' || l.subject === subjectFilter) &&
+    (l.title + ' ' + subjectName(l.subject)).toLocaleLowerCase('pt-PT').includes(q));
+  return filtered.length ? '<div class="lesson-grid">' + filtered.map(lessonCard).join('') + '</div>' : '<div class="empty">Nenhuma aula encontrada.</div>';
+}
+function cards() {
+  const list = lessons().filter(l => subjectFilter === 'all' || l.subject === subjectFilter);
+  if (cardIndex >= list.length) cardIndex = 0;
+  const l = list[cardIndex];
+  return head('Revisão ativa','Cartões de estudo','Lê a pergunta, tenta responder e revela a resposta.') +
+    '<div class="toolbar"><select id="subjectSelect" aria-label="Filtrar disciplina"><option value="all">Todas as disciplinas</option>' +
+    subjects().map(id => '<option value="' + id + '" ' + (subjectFilter === id ? 'selected' : '') + '>' + escapeText(subjectName(id)) + '</option>').join('') + '</select></div>' +
+    (l ? '<div class="card" style="max-width:680px;margin:auto;text-align:center;padding:30px"><span class="tag">' + escapeText(subjectName(l.subject)) + '</span>' +
+    '<div style="font-size:12px;color:var(--muted);margin:14px 0">' + (cardIndex + 1) + ' de ' + list.length + '</div>' +
+    '<h2 style="margin:22px 0">' + escapeText(revealed ? l.answer : l.question) + '</h2>' +
+    '<button class="primary" data-reveal>' + (revealed ? 'Ver pergunta' : 'Revelar resposta') + '</button>' +
+    '<div class="dialog-actions" style="justify-content:center"><button class="ghost" data-card-prev>← Anterior</button>' +
+    '<button class="secondary" data-card-known>Sei a resposta</button><button class="ghost" data-card-next>Seguinte →</button></div></div>' :
+    '<div class="empty">Ainda não há cartões neste filtro.</div>');
+}
+function planner() {
+  return head('Organização','Planeador','Regista tarefas e acompanha o que já concluíste.') +
+    '<button class="primary" data-new-task>＋ Nova tarefa</button><section class="section card">' +
+    (state.tasks.length ? state.tasks.map(t => '<div class="list-row"><input type="checkbox" data-task-check="' + t.id + '" ' + (t.done ? 'checked' : '') + ' aria-label="Concluir tarefa">' +
+    '<div class="grow"><b class="' + (t.done ? 'strike' : '') + '">' + escapeText(t.title) + '</b><div class="small muted">' + escapeText(t.date || 'Sem data') + '</div></div>' +
+    '<button class="link-btn" data-task-delete="' + t.id + '">Apagar</button></div>').join('') : '<div class="empty">Ainda não tens tarefas. Adiciona a primeira para começar.</div>') + '</section>';
+}
+function progressPage() {
+  const list = lessons(), done = list.filter(l => state.completed.includes(l.id)).length;
+  return head('Resultados','O teu progresso','Acompanha as aulas concluídas por disciplina.') +
+    '<div class="stats">' + stat('✓',done,'Aulas concluídas') + stat('★',state.saved.length,'Aulas guardadas') + stat('▣',state.reviewed.length,'Cartões revistos') + '</div>' +
+    '<section class="section card"><h2>Progresso por disciplina</h2>' + subjects().map(id => '<div style="margin-top:15px"><div class="section-title"><b>' + escapeText(subjectName(id)) + '</b><span class="small muted">' + progressFor(id) + '%</span></div><div class="progress"><i style="width:' + progressFor(id) + '%"></i></div></div>').join('') + '</section>' +
+    '<section class="section card"><h2>Resultados dos testes</h2>' +
+    (state.attempts.filter(a => Number(a.year) === Number(state.year)).slice().reverse().slice(0,10).map(a =>
+      '<div class="list-row"><span>' + escapeText(a.date) + '</span><b>' + a.correct + '/' + a.total + ' corretas</b></div>').join('') ||
+      '<p class="muted small">Os resultados aparecem depois de terminares um teste no Estúdio.</p>') + '</section>';
+}
+function premium() {
+  return premiumDashboard();
+}
+function render() {
+  renderNav();
+  $('workspace').innerHTML = ({inicio:home,catalogo:catalog,cartoes:cards,national:nationalPage,recursos:resourcesPage,plano:planner,progresso:progressPage,premium,studio:studioPage,tutor:tutorPage})[page]();
+  if (page === 'tutor') initLocalAI();
+}
+function dialog(title, content) {
+  $('dialogContent').innerHTML = '<div class="dialog-head"><h2>' + escapeText(title) + '</h2><button class="ghost" data-close aria-label="Fechar">✕</button></div>' + content;
+  if (!$('dialog').open) $('dialog').showModal();
+}
+function openLesson(id) {
+  const l = lessons().find(x => x.id === id);
+  if (!l) return;
+  const done = state.completed.includes(id);
+  dialog(l.title, '<span class="tag">' + escapeText(subjectName(l.subject)) + ' · ' + state.year + '.º ano</span>' +
+    '<p class="lesson-text" style="margin-top:17px">' + escapeText(l.explanation) + '</p>' +
+    (l.example ? '<div class="question"><b>Exemplo resolvido</b><p>' + escapeText(l.example) + '</p></div>' : '') +
+    '<div class="question"><b>Experimenta</b><p style="margin:5px 0">' + escapeText(l.question) + '</p>' +
+    '<button class="link-btn" data-answer>Mostrar resposta</button><p id="lessonAnswer" hidden>' + escapeText(l.answer) + '</p></div>' +
+    '<div class="dialog-actions"><button class="primary" data-complete="' + id + '">' + (done ? 'Marcar por concluir' : 'Concluir aula') + '</button>' +
+    '<button class="ghost" data-save="' + id + '" data-refresh-lesson="' + id + '">' + (state.saved.includes(id) ? '★ Guardada' : '☆ Guardar') + '</button></div>');
+}
+function showQuiz() {
+  const list = lessons().slice(0,10);
+  if (quizIndex >= list.length) {
+    dialog('Mini teste concluído','<p>Terminaste a revisão de ' + list.length + ' perguntas.</p><button class="primary" data-close>Fechar</button>');
+    return;
+  }
+  const l = list[quizIndex];
+  if (!l) return;
+  dialog('Mini teste', '<span class="tag">' + (quizIndex + 1) + ' / ' + list.length + ' · ' + escapeText(subjectName(l.subject)) + '</span>' +
+    '<p class="lesson-text" style="margin-top:15px">' + escapeText(l.question) + '</p><button class="link-btn" data-answer>Mostrar correção</button>' +
+    '<p id="lessonAnswer" hidden>' + escapeText(l.answer) + '</p><div class="dialog-actions"><button class="primary" data-quiz-next>Seguinte →</button></div>');
+}
+function toggleList(key, id) {
+  state[key] = state[key].includes(id) ? state[key].filter(x => x !== id) : [...state[key],id];
+  persist();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.go) { if ($('dialog').open) $('dialog').close(); go(d.go); }
+  else if (d.subject) { go('catalogo'); subjectFilter = d.subject; render(); }
+  else if (d.lesson) openLesson(d.lesson);
+  else if (d.close !== undefined) $('dialog').close();
+  else if (d.answer !== undefined) { $('lessonAnswer').hidden = !$('lessonAnswer').hidden; b.textContent = $('lessonAnswer').hidden ? 'Mostrar resposta' : 'Ocultar resposta'; }
+  else if (d.complete) { toggleList('completed',d.complete); render(); openLesson(d.complete); }
+  else if (d.save) { toggleList('saved',d.save); render(); if (d.refreshLesson) openLesson(d.refreshLesson); notify(state.saved.includes(d.save) ? 'Aula guardada.' : 'Aula removida da coleção.'); }
+  else if (d.reveal !== undefined) { revealed = !revealed; render(); }
+  else if (d.cardPrev !== undefined || d.cardNext !== undefined || d.cardKnown !== undefined) {
+    const list = lessons().filter(l => subjectFilter === 'all' || l.subject === subjectFilter);
+    if (!list.length) return;
+    if (d.cardKnown !== undefined) { if (!state.reviewed.includes(list[cardIndex].id)) state.reviewed.push(list[cardIndex].id); persist(); }
+    cardIndex = (cardIndex + (d.cardPrev !== undefined ? -1 : 1) + list.length) % list.length; revealed = false; render();
+  }
+  else if (d.customLesson !== undefined) dialog('Adicionar aula', '<form id="customForm">' +
+    '<div class="field"><label for="customSubject">Disciplina existente</label><select id="customSubject" name="subject"><option value="">Nova disciplina</option>' +
+    subjects().map(id => '<option value="' + id + '">' + escapeText(subjectName(id)) + '</option>').join('') + '</select></div>' +
+    '<div class="field"><label for="customName">Nome da nova disciplina, se necessário</label><input id="customName" name="name" maxlength="80"></div>' +
+    '<div class="field"><label for="customTitle">Título da aula</label><input id="customTitle" name="title" required maxlength="120"></div>' +
+    '<div class="field"><label for="customText">Explicação</label><textarea id="customText" name="explanation" required></textarea></div>' +
+    '<div class="field"><label for="customQuestion">Pergunta do cartão</label><input id="customQuestion" name="question" required></div>' +
+    '<div class="field"><label for="customAnswer">Resposta</label><textarea id="customAnswer" name="answer" required></textarea></div>' +
+    '<div class="dialog-actions"><button class="primary">Guardar aula do ' + state.year + '.º ano</button></div></form>');
+  else if (d.newTask !== undefined) dialog('Nova tarefa','<form id="taskForm"><div class="field"><label for="taskTitle">Título</label><input id="taskTitle" name="title" required maxlength="120"></div><div class="field"><label for="taskDate">Data</label><input id="taskDate" name="date" type="date"></div><div class="dialog-actions"><button class="primary">Guardar tarefa</button></div></form>');
+  else if (d.taskDelete) { state.tasks = state.tasks.filter(t => String(t.id) !== d.taskDelete); persist(); render(); }
+  else if (d.quiz !== undefined) { quizIndex = 0; showQuiz(); }
+  else if (d.quizNext !== undefined) { quizIndex++; showQuiz(); }
+  else if (d.saved !== undefined) {
+    const all = Array.from({length:12},(_,i) => allLessons(i+1)).flat();
+    const saved = all.filter(l => state.saved.includes(l.id));
+    dialog('Aulas guardadas', saved.length ? saved.map(l => '<div class="list-row"><div class="grow"><b>' + escapeText(l.title) + '</b><div class="small muted">' + escapeText(subjectName(l.subject)) + '</div></div><button class="link-btn" data-saved-lesson="' + l.id + '">Abrir →</button></div>').join('') : '<p class="muted">Guarda uma aula através da estrela no catálogo.</p>');
+  }
+  else if (d.savedLesson) {
+    const l = Array.from({length:12},(_,i) => allLessons(i+1)).flat().find(x => x.id === d.savedLesson);
+    if (l) { state.year = Number(l.year || l.id.split('-')[0]); state.track = 'Todas'; persist(); render(); openLesson(l.id); }
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'yearSelect') { state.year = Number(el.value); state.track = 'Todas'; persist(); subjectFilter = 'all'; search = ''; cardIndex = 0; revealed = false; render(); }
+  else if (el.id === 'trackSelect' || el.id === 'trackDialog') {
+    state.track = el.value; persist(); subjectFilter = 'all'; cardIndex = 0; render();
+    if (el.id === 'trackDialog') $('dialog').close();
+  }
+  else if (el.id === 'subjectSelect') { subjectFilter = el.value; cardIndex = 0; revealed = false; render(); }
+  else if (el.dataset.taskCheck) { const t = state.tasks.find(x => String(x.id) === el.dataset.taskCheck); if (t) t.done = el.checked; persist(); render(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'catalogSearch') { search = e.target.value; $('catalogResults').innerHTML = catalogResults(); }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id === 'customForm') {
+    e.preventDefault();
+    const form = new FormData(e.target);
+    let subject = String(form.get('subject') || '');
+    if (!subject) {
+      const name = String(form.get('name') || '').trim();
+      if (!name) { notify('Indica o nome da disciplina.'); return; }
+      subject = 'custom-' + Date.now();
+      state.customSubjects.push({id:subject,name});
+      registerSubjects();
+    }
+    state.customLessons.push({id:'custom-lesson-' + Date.now(),year:state.year,subject,
+      title:String(form.get('title')).trim(),explanation:String(form.get('explanation')).trim(),
+      question:String(form.get('question')).trim(),answer:String(form.get('answer')).trim()});
+    persist(); $('dialog').close(); render(); notify('Aula adicionada ao catálogo.'); return;
+  }
+  if (e.target.id !== 'taskForm') return;
+  e.preventDefault();
+  const form = new FormData(e.target);
+  const title = String(form.get('title')).trim();
+  if (!title) return;
+  state.tasks.push({id:Date.now(),title,date:form.get('date'),done:false});
+  persist(); $('dialog').close(); render(); notify('Tarefa guardada.');
+});
+$('themeToggle').onclick = () => { state.dark = !state.dark; persist(); renderNav(); };
+$('trackButton').onclick = () => dialog('Percurso do secundário', '<p class="muted">Filtra as disciplinas pelo curso.</p><div class="field"><label for="trackDialog">Curso</label><select id="trackDialog">' +
+  Object.keys(tracks).map(t => '<option ' + (t === state.track ? 'selected' : '') + '>' + escapeText(t) + '</option>').join('') + '</select></div>');
+$('backupButton').onclick = () => dialog('Cópia de segurança','<p class="muted">Guarda os teus dados num ficheiro ou importa uma cópia existente.</p><div class="dialog-actions"><button class="primary" id="downloadBackup">Exportar JSON</button><button class="ghost" id="importBackup">Importar JSON</button></div>');
+document.addEventListener('click', e => {
+  if (e.target.id === 'downloadBackup') {
+    const url = URL.createObjectURL(new Blob([JSON.stringify({version:2,state},null,2)],{type:'application/json'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'studypro-backup.json'; a.click(); URL.revokeObjectURL(url);
+    $('dialog').close(); notify('Cópia exportada.');
+  }
+  if (e.target.id === 'importBackup') $('backupFile').click();
+});
+$('backupFile').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const imported = JSON.parse(await file.text()).state;
+    if (!imported || !Number.isInteger(imported.year) || imported.year < 1 || imported.year > 12 ||
+      !['completed','saved','reviewed','tasks'].every(k => Array.isArray(imported[k]))) throw Error('Formato inválido');
+    state = {...defaults,...imported,track:Object.hasOwn(tracks,imported.track) ? imported.track : 'Todas'};
+    registerSubjects();
+    persist(); $('dialog').close(); render(); notify('Cópia importada.');
+  } catch { notify('Não foi possível importar esta cópia.'); }
+  e.target.value = '';
+};
+$('yearSelect').innerHTML = Array.from({length:12},(_,i) => '<option value="' + (i+1) + '">' + (i+1) + '.º</option>').join('');
+if (location.hash) page = navItems.some(n => n[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'inicio';
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+render();
+
+</script>
+</body>
+</html>

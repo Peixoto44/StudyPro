@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172439">
+  <title>StudyPro · Espaço de estudo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="catalog-extra.js"></script>
+  <script defer src="learning.js"></script>
+  <script defer src="premium.js"></script>
+  <script defer src="national.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio"><span class="brand-mark">S</span><span>StudyPro<small>ESPAÇO DE ESTUDO</small></span></a>
+      <div class="side-label">Navegação</div>
+      <nav id="navigation" aria-label="Navegação principal"></nav>
+      <div class="side-bottom"><div class="side-label">O teu percurso</div><div id="sideYear"></div><p>O progresso é guardado neste dispositivo.</p></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb">StudyPro <span> / </span> <b id="pageName">Início</b></div>
+        <div class="top-actions">
+          <label class="year-select"><span>Ano</span><select id="yearSelect" aria-label="Ano de escolaridade"></select></label>
+          <button class="square" id="trackButton" aria-label="Escolher percurso" title="Escolher percurso">▤</button>
+          <button class="square" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">◐</button>
+          <button class="square" id="backupButton" aria-label="Cópia de segurança" title="Cópia de segurança">⇩</button>
+        </div>
+      </header>
+      <div class="workspace" id="workspace"></div>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel"></nav>
+  <dialog id="dialog"><div id="dialogContent"></div></dialog>
+  <input id="backupFile" type="file" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
